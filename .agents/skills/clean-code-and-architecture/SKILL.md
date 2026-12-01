@@ -50,6 +50,7 @@ Maintain inward-pointing dependencies without inventing empty pass-through boile
 - **`client/src/components/`**: Pure visual components respecting the frozen starter prop APIs.
 - **`server/src/`**: Separate `types.ts`, `schemas.ts`, `app.ts` (`createServer` factory), and `index.ts` (process lifecycle) so integration tests run hermetically against `createServer()`.
 
-## 6. Formatting & Hygiene
-- Follow root `.prettierrc` (`tabWidth: 4`, `semi: true`, `printWidth: 120`, `trailingComma: "es5"`) and ensure every text file ends with a single LF newline.
-- Zero emojis and zero em dashes (`U+2014`) in code, comments, documentation, and commit messages.
+## 6. Formatting, Mechanical Lint Gates & Anti-AI-Slop Prose
+- Follow root `.editorconfig` and `.prettierrc` (`tabWidth: 4`, `semi: true`, `printWidth: 120`, `trailingComma: "es5"`) and ensure every text file ends with a single LF newline.
+- Enforce clean-code ceilings mechanically in ESLint: `max-depth: ["error", 2]`, `max-lines: ["error", { max: 300, skipBlankLines: true, skipComments: true }]`, `no-nested-ternary: "error"`, and `no-else-return: "error"`.
+- Zero emojis, zero em dashes (`U+2014`), zero decorative smart quotes, and zero generic AI-buzzword prose ("delve", "tapestry", "seamless", "robust", "cutting-edge", "elevate") in code, comments, UI copy, docs, or commit messages.

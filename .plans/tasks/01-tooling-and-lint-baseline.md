@@ -20,7 +20,7 @@ Establish a clean, deterministic monorepo quality baseline before writing applic
 - Do NOT touch: starter component prop APIs or `server/db.json` seed records.
 
 ## 3. Implementation Steps
-1. Migrate `client/.eslintrc.cjs` to `client/eslint.config.mjs` compatible with ESLint 9 + `@typescript-eslint` v8 + `eslint-plugin-storybook` + `eslint-config-prettier`.
+1. Migrate `client/.eslintrc.cjs` to `client/eslint.config.mjs` compatible with ESLint 9 + `@typescript-eslint` v8 + `eslint-plugin-storybook` + `eslint-config-prettier`, and enable mechanical clean-code gates (`max-depth: ["error", 2]`, `max-lines: ["error", { max: 300, skipBlankLines: true, skipComments: true }]`, `no-nested-ternary: "error"`, `no-else-return: "error"`).
 2. Add Vitest + Testing Library (`vitest`, `jsdom`, `@testing-library/react`, `@testing-library/user-event`, `@testing-library/jest-dom`) to `client/` and Vitest + Supertest (`vitest`, `supertest`, `@types/supertest`) to `server/`.
 3. Add canonical scripts to root `package.json` (`dev`, `build`, `build:storybook`, `lint`, `format:check`, `typecheck`, `test`, `check`).
 4. Run `pnpm install` and verify baseline `pnpm lint` and `pnpm typecheck` diagnostics.

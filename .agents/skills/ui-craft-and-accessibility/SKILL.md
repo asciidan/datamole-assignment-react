@@ -15,7 +15,8 @@ Build a crisp, restrained, human-crafted interface using the repository's existi
 - **Zero Tailwind CSS**: Author clean, maintainable CSS Modules (`*.module.css`) using Radix CSS custom properties.
 - **Frozen Starter Prop APIs**: Never change the prop interface of `Container`, `Layout`, `Header`, `List`, `ListItem`, `Footer`, `Checkbox`, `Form`, or `Input`.
 
-## 2. Visual Craft & Layout Requirements
+## 2. Visual Craft, Anti-AI-Slop Banlist & Layout Requirements
+- **Zero AI-Slop Visuals & Copy**: Never introduce neon/violet/indigo gradients, glowing radial orbs, `backdrop-filter: blur()` glassmorphism, decorative sparkle badges, emojis, em dashes (`U+2014`), or AI-buzzword copy. Use `font-variant-numeric: tabular-nums` on numeric counters (such as `Footer` Todo/Done totals) so digits do not jitter on updates.
 - **Layout (`B2`)**: `Layout` must anchor `Footer` to the bottom even when the list is empty or short (flex column with growing content region or `margin-top: auto` on footer). Keep sensible spacing and scroll behavior when many items exist.
 - **List (`B1`)**: Align non-empty list items consistently from the top with clean vertical rhythm, subtle dividers or hover states, and proper handling of long wrapping labels without pushing action buttons off-screen.
 - **Header (`UI1`, `F3`)**: Align the title left and the add button right (`justify-content: space-between; align-items: center`). When adding a todo, cleanly toggle the add button into `Form` (and return to the button on submit or cancel).
@@ -36,7 +37,11 @@ Verify both programmatically (`@axe-core/playwright`) and structurally:
    - Full Tab/Shift+Tab reachability across add button, form input, submit/cancel, checkboxes, and edit/delete buttons.
    - `Enter` submits `Form`; `Escape` cancels `Form` and restores focus cleanly.
    - Never suppress focus outlines without replacing them with an obvious `:focus-visible` ring.
-5. **Motion & Contrast**: Respect `prefers-reduced-motion: reduce`; keep text and interactive icons above `4.5:1` (text) and `3:1` (UI components) contrast.
+5. **Motion, Target Size, Reflow & Contrast**:
+   - Wrap non-essential CSS transitions in `@media (prefers-reduced-motion: no-preference)`.
+   - Keep interactive click/tap targets at least `24x24 CSS px` (`>= 28x28` or `>= 32x32` preferred for icon buttons).
+   - Verify clean reflow at `320px` viewport width and `200%` browser zoom without horizontal clipping.
+   - Maintain `>= 4.5:1` text contrast and `>= 3:1` UI component/focus-ring contrast.
 
 ## 4. Storybook CSF3 Standards
 - Write all stories in CSF3 (`Meta<typeof Component>`, `StoryObj<typeof Component>`).
