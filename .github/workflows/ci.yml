@@ -1,0 +1,99 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  CI: "true"
+  NO_UPDATE_NOTIFIER: "1"
+
+jobs:
+  security-audit:
+    name: Security and License Audit
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile --ignore-scripts --reporter=append-only
+      - name: Audit dependencies (high/critical)
+        run: pnpm audit --audit-level=high
+      - name: Audit production runtime licenses
+        run: pnpm audit:licenses
+
+  verify:
+    name: Lint, Typecheck, Tests, Contracts, and Builds
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile --ignore-scripts --reporter=append-only
+      - name: Lint workspace
+        run: pnpm lint
+      - name: Check formatting
+        run: pnpm format:check
+      - name: Typecheck workspace
+        run: pnpm typecheck
+      - name: Run unit and integration tests
+        run: pnpm test
+      - name: Validate OpenAPI and run Bruno contracts
+        run: pnpm test:contracts
+      - name: Build server and client
+        run: pnpm build
+      - name: Build Storybook
+        run: pnpm build:storybook
+
+  docker-verify:
+    name: Docker Build, Hardening Audit, and Compose Smoke
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+      - uses: docker/setup-buildx-action@v3
+      - name: Build server image with BuildKit GHA cache
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          file: server/Dockerfile
+          target: prod
+          tags: todo-server:local
+          load: true
+          cache-from: type=gha,scope=server
+          cache-to: type=gha,mode=max,scope=server
+      - name: Build client image with BuildKit GHA cache
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          file: client/Dockerfile
+          target: prod
+          tags: todo-client:local
+          load: true
+          cache-from: type=gha,scope=client
+          cache-to: type=gha,mode=max,scope=client
+      - name: Verify loopback ports, image layers, and live Compose stack
+        env:
+          DOCKER_SKIP_BUILD: "1"
+        run: node scripts/verify-docker.mjs
