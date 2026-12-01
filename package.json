@@ -16,7 +16,8 @@
         "typecheck": "pnpm -r --if-present typecheck",
         "test": "pnpm -r --if-present test",
         "audit:deps": "pnpm audit --audit-level=high",
-        "check": "pnpm lint && pnpm format:check && pnpm typecheck && pnpm test && pnpm audit:deps"
+        "audit:licenses": "node scripts/audit-licenses.mjs",
+        "check": "pnpm lint && pnpm format:check && pnpm typecheck && pnpm test && pnpm audit:deps && pnpm audit:licenses"
     },
     "pnpm": {
         "overrides": {
