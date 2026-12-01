@@ -38,6 +38,7 @@ export const serverEnvSchema = z.object({
         .optional()
         .default(3000),
     DB_PATH: z.string().trim().min(1).optional(),
+    SEED_DB_PATH: z.string().trim().min(1).optional(),
     OPENAPI_PATH: z.string().trim().min(1).optional(),
 });
 
