@@ -24,13 +24,13 @@ Before asking the human to test, the Overseer must clearly provide:
 3. **Scope Boundary**: Explicitly state which tasks/features are under sign-off and which deferred items are out of scope for this pass.
 
 ## 3. Step 2: Present a Scannable Human Checklist
-Provide a concise, numbered checklist mapped directly to assignment IDs and user flows:
+Provide a concise checklist mapped directly to assignment IDs and user flows:
 - **Layout & Visual Craft**: Alignment, spacing, typography, empty/short/long-list behavior, responsive narrowing (~320px-375px), hover states.
 - **Core Interactive Flows**: Every CRUD action, persistence across full page reload, sorting order, and live counters.
 - **Keyboard & Accessibility Feel**: Tab order, `:focus-visible` outlines, revealing hidden actions via keyboard focus, `Enter` submit, `Escape` cancel, focus restoration.
 - **Error & Edge Cases**: Submitting blank input, editing to whitespace, long wrapping labels, API docs usability.
 
-Keep each checklist item concrete and observable in under 15 seconds.
+When the active host harness offers a native multi-select clickable checklist UI, present the verification items as clickable checkboxes so the human can tick them off directly. In plain-text harnesses without native multi-select controls, fall back to a numbered Markdown checklist. Keep each checklist item concrete and observable in under 15 seconds.
 
 ## 4. Step 3: Capture Verdict & Remediation Loop
 Wait for the human's verdict:
