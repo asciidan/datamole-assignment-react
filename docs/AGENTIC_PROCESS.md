@@ -34,8 +34,11 @@ All agent governance lives inside this repository with zero dependency on host-l
 | Governance Polish: Prod License Audit & README Plan | 19:55 - 19:59 | 4 min | Human + Overseer | `a45d731`..`7585a6f` | `done` |
 | Task 02: TypeScript Server, `S1`, Zod & OpenAPI 3.1 | 20:00 - 20:07 | 7 min | `Task 02 Developer` -> Overseer Audit | `88193a5`..`df5265c` | `done` |
 | Task 03: Supertest Integration Suite & Bruno CLI Contracts | 20:07 - 20:15 | 8 min | `Task 03 Developer` -> Overseer Audit | `5a01684`..`25c7062` | `done` |
+| Task 04: Client Domain (`F7`, `F8`), Zod API & TanStack Query | 20:20 - 20:26 | 6 min | `Task 04 Developer` -> Overseer Audit | `d53b73f`..`5d130ba` | `done` |
+| Task 05: `Button` (`F9`), `B1`/`B2`/`F1`/`UI1` & `Form` Styling | 20:26 - 20:31 | 5 min | `Task 05 Developer` -> Overseer Audit | `0dda90c`..`11fbf2a` | `done` |
+| Task 06: Full CRUD (`F2`-`F8`, `S1`), `ListItem` (`UI2`/`UI3`) & `App` | 20:31 - 20:37 | 6 min | `Task 06 Developer` -> Overseer Audit | `bd36813`..`2eddabb` | `done` |
 
-- **Running Total Elapsed**: `65 min` active engineering time (of `360 min` / 6-hour budget; `~295 min` remaining).
+- **Running Total Elapsed**: `82 min` active engineering time (of `360 min` / 6-hour budget; `~278 min` remaining).
 
 ## 4. Live Agent Action, Delegation & Checkpoint Log
 
@@ -85,3 +88,8 @@ All agent governance lives inside this repository with zero dependency on host-l
   - Built 21 hermetic Vitest + Supertest integration tests in `server/src/__tests__/server.test.ts` covering CRUD, `S1`, `400`/`404` edge cases, `/health`, and `/docs` without mutating `server/db.json` (`5a01684`).
   - Added 9-request Bruno collection under `api/bruno/` (`bruno.json`, `environments/local.bru`, `01..09-*.bru`), exact-pinned `@usebruno/cli@4.4.0` (with scoped `@faker-js/faker` override resolving high advisory `GHSA-qxc2-j82w-r537`), and `scripts/run-bruno-tests.mjs` wired to `pnpm test:contracts` (`49e80f8`, `25c7062`).
 - **Overseer Audit**: Independently re-ran Vitest (`21/21` passed in 435ms), `pnpm test:contracts` (`9/9` Bruno requests, `4/4` tests, `22/22` assertions passed in 560ms), `audit:deps`, `audit:licenses`, and confirmed `git diff server/db.json` is empty. Updated `ADR-005` with the `@faker-js/faker` override.
+
+### Tasks 04, 05 & 06: Client Track (20:20 - 20:37)
+- **Task 04 (`Task 04 Developer`, 20:20 - 20:26)**: Added exact-pinned `@tanstack/react-query@5.108.4` and `zod@4.6.7`, Vite dev proxy (`/items`, `/health`, `/docs`), pure `client/src/domain/` (`sortTodos` `F7`, `countTodos` `F8`, Zod schemas), `client/src/api/todoApi.ts` (`POST /items/:id/done` `S1`, zero silent fallbacks), `client/src/hooks/useTodos.ts`, and `QueryClientProvider` in `main.tsx` (`d53b73f`..`5d130ba`). Overseer verified `25/25` unit tests, zero domain framework leaks, `0` high/critical CVEs, and `141` permissive prod packages.
+- **Task 05 (`Task 05 Developer`, 20:26 - 20:31)**: Built reusable `Button` (`F9`) with CSS Modules and Radix tokens (`grass`/`olive`/`red`), fixed `List` alignment (`B1`), anchored `Footer` to bottom of `Layout` (`B2`), fixed `Footer` `doneItems` typo and `0` defaults with `tabular-nums` (`F1`), aligned `Header` button right (`UI1`), and replaced raw `<button>` tags in `Header` and `Form` with `Button` plus `Escape` cancel (`0dda90c`..`11fbf2a`). Overseer verified `42/42` tests and zero starter prop API changes.
+- **Task 06 (`Task 06 Developer`, 20:31 - 20:37)**: Added `Header` `F3` form toggle with focus restoration (`bd36813`), fixed swapped `ListItem` edit/delete handlers with `useId()` checkbox-label association, inline `Form` edit (`F4`), right-aligned hover + `:focus-within` actions (`UI2`, `UI3`) (`506c9a5`), and wired `App.tsx` end-to-end with `F2`, `F7`, `F8`, `S1`, loading/empty/retry/mutation-error states (`a654e90`, `2eddabb`). Overseer independently verified `77/77` workspace tests (`56` client + `21` server), `pnpm format:check` 100% green, zero raw `<button>` tags outside `Button.tsx`, and zero starter prop API mutations.
