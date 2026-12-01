@@ -40,6 +40,7 @@ Full-stack TypeScript Todo application built with a strict, self-contained agent
 Always read the applicable skill `SKILL.md` before designing, coding, reviewing, or modifying pipelines:
 - `.agents/skills/clean-code-and-architecture/SKILL.md`: Clean code, Parse-Don't-Validate, early returns, file size limits, pragmatic layered architecture.
 - `.agents/skills/overseer-and-developer-workflow/SKILL.md`: Architect/Overseer review & gate auditing vs. scoped Developer task execution, doc-sync, and Git workflow.
+- `.agents/skills/manual-human-signoff/SKILL.md`: Agent-agnostic Manual Human Sign-Off gate (prerequisites, task-traceable checklist, defect-to-Developer remediation loop).
 - `.agents/skills/multi-agent-code-review/SKILL.md`: Overseer-led non-overlapping multi-agent code review with verification re-review pass and Blockers / Suggestions / Nitpicks synthesis.
 - `.agents/skills/devops-and-pipeline-management/SKILL.md`: Multi-stage Docker hardening, Compose profiles, free-tier efficient GitHub Actions CI, OpenAPI + Bruno contract gates.
 - `.agents/skills/dependency-maintenance-and-security/SKILL.md`: Node.js 26 LTS pinning, pnpm `ignore-scripts` and exact version pinning, high/critical CVE audit gate, safe update workflow.
@@ -71,4 +72,5 @@ Load only the files needed for your current task:
 | Docker, Compose, Makefile, GitHub Actions CI | `.agents/skills/devops-and-pipeline-management/SKILL.md` |
 | Node.js/pnpm security, version pinning, dependency updates | `.agents/skills/dependency-maintenance-and-security/SKILL.md` |
 | Multi-agent review, handoffs, and commit hygiene | `.agents/skills/overseer-and-developer-workflow/SKILL.md`, `.agents/skills/multi-agent-code-review/SKILL.md` |
+| Manual human sign-off checklists and defect loop | `.agents/skills/manual-human-signoff/SKILL.md` |
 | Agentic workflow narrative for interview review | `docs/AGENTIC_PROCESS.md` |

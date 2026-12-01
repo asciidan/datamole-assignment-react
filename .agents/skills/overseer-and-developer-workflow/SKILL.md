@@ -19,7 +19,8 @@ Owns direction, scope discipline, and verification:
 2. Resolves spec ambiguities with the human owner and records locked choices as append-only ADRs (`ADR-NNN`) in `.plans/decisions.md`.
 3. Assigns one scoped task spec from `.plans/tasks/NN-<slug>.md` at a time with explicit target files, exclusions, and verification gates.
 4. Independently audits completed diffs against assignment restrictions (frozen starter prop APIs, no UI library, no Tailwind, clean code, doc sync, passing tests) before approving task closure.
-5. Never silently expands scope or marks a task `done` when a verification gate is failing or skipped.
+5. Runs a Manual Human Sign-Off gate (`.agents/skills/manual-human-signoff/SKILL.md`) after major feature tracks and before final delivery, converting any human-found defects into scoped Developer remediation tasks.
+6. Never silently expands scope or marks a task `done` when a verification gate is failing or skipped.
 
 ### Scoped Developer Role
 Owns clean, verified execution of the assigned task:

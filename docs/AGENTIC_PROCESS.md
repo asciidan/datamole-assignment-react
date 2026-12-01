@@ -7,13 +7,14 @@ All agent governance lives inside this repository with zero dependency on host-l
 
 - **`AGENTS.md` + `CLAUDE.md`**: Lean root engineering contract defining non-negotiable assignment restrictions (frozen starter prop APIs, zero UI component libraries, zero Tailwind CSS, `json-server` scope fidelity), clean-code standards, Node.js/pnpm supply-chain security rules, container/CI standards, commit hygiene, and a progressive-disclosure routing table.
 - **Scoped Service Contracts (`client/AGENTS.md`, `server/AGENTS.md`)**: Keep each agent turn focused strictly on the target package's contracts, prop freeze list, API schemas, and local commands.
-- **Repository-Local Skills (`.agents/skills/`)**: Six self-contained `SKILL.md` playbooks loaded on demand:
+- **Repository-Local Skills (`.agents/skills/`)**: Seven self-contained `SKILL.md` playbooks loaded on demand:
   1. `clean-code-and-architecture`: Parse-Don't-Validate with Zod, early returns (`max nesting <= 2`), extracted types/schemas, `<= 200-300` line file ceilings, zero silent fallbacks or narrator comments, mechanical ESLint enforcement.
   2. `overseer-and-developer-workflow`: Role split between Architect/Overseer and Scoped Developer, ADR governance, independent audits, continuous process/time logging, and team PR/MR vs. solo assignment commit policy.
-  3. `multi-agent-code-review`: Interactive scope planning, strictly non-overlapping reviewer partitioning, mandatory per-reviewer verification re-review pass, and Blockers / Suggestions / Nitpicks synthesis.
-  4. `devops-and-pipeline-management`: Multi-stage non-root Dockerfiles, loopback `compose.yaml`, OpenAPI 3.1 + Bruno CLI validation, and free-tier budget-conscious GitHub Actions CI (`concurrency` cancel-in-progress, caching, concise logs).
-  5. `dependency-maintenance-and-security`: Active Node.js 26 LTS pinning (`.nvmrc`, `engines.node`), defense-in-depth `.npmrc` (`ignore-scripts=true`, `save-exact=true`), high/critical CVE audit gate (`pnpm audit --audit-level=high`), and incremental update procedure.
-  6. `ui-craft-and-accessibility`: CSS Modules + Radix primitives only, anti-AI-slop visual/prose rules, WCAG 2.1 AA / keyboard / `:focus-within` / `tabular-nums` / reflow compliance, and Storybook CSF3.
+  3. `manual-human-signoff`: Agent-agnostic human verification gate with environment prerequisites, task-traceable checklists, and a structured defect-to-Developer remediation loop.
+  4. `multi-agent-code-review`: Interactive scope planning, strictly non-overlapping reviewer partitioning, mandatory per-reviewer verification re-review pass, and Blockers / Suggestions / Nitpicks synthesis.
+  5. `devops-and-pipeline-management`: Multi-stage non-root Dockerfiles, loopback `compose.yaml`, OpenAPI 3.1 + Bruno CLI validation, and free-tier budget-conscious GitHub Actions CI (`concurrency` cancel-in-progress, caching, concise logs).
+  6. `dependency-maintenance-and-security`: Active Node.js 26 LTS pinning (`.nvmrc`, `engines.node`), defense-in-depth `.npmrc` (`ignore-scripts=true`, `save-exact=true`), high/critical CVE audit gate (`pnpm audit --audit-level=high`), lightweight production license audit (`pnpm audit:licenses`), and incremental update procedure.
+  7. `ui-craft-and-accessibility`: CSS Modules + Radix primitives only, anti-AI-slop visual/prose rules, WCAG 2.1 AA / keyboard / `:focus-within` / `tabular-nums` / reflow compliance, and Storybook CSF3.
 - **Lightweight Execution Plans (`.plans/`)**: `00-roadmap.md` (single source of truth + assignment ID traceability matrix), append-only `decisions.md` (`ADR-001`..`ADR-005`), and 9 atomic task specs (`tasks/01..09-*.md`).
 
 ## 2. Human-in-the-Loop & Overseer / Developer Operating Model
