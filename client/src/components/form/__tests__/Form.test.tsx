@@ -8,9 +8,20 @@ describe("Form", () => {
     it("renders input with initialValue and accessible Save/Cancel buttons", () => {
         render(<Form initialValue="Buy milk" onSubmit={vi.fn()} onCancel={vi.fn()} />);
 
-        expect(screen.getByRole("textbox", { name: "Todo item label" })).toHaveValue("Buy milk");
+        const input = screen.getByRole("textbox", { name: "Todo item label" });
+        expect(input).toHaveValue("Buy milk");
+        expect(input).toHaveAttribute("placeholder", "What needs to be done?");
         expect(screen.getByRole("button", { name: "Save" })).toHaveAttribute("type", "submit");
         expect(screen.getByRole("button", { name: "Cancel" })).toHaveAttribute("type", "reset");
+    });
+
+    it("auto-focuses the input on mount and places caret at the end of initialValue", () => {
+        render(<Form initialValue="Edit label" onSubmit={vi.fn()} onCancel={vi.fn()} />);
+
+        const input = screen.getByRole("textbox", { name: "Todo item label" }) as HTMLInputElement;
+        expect(input).toHaveFocus();
+        expect(input.selectionStart).toBe("Edit label".length);
+        expect(input.selectionEnd).toBe("Edit label".length);
     });
 
     it("submits trimmed label when Save is clicked", async () => {

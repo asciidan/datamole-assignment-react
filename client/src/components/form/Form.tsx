@@ -1,5 +1,5 @@
 import { CheckIcon, Cross1Icon } from "@radix-ui/react-icons";
-import React, { useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 
 import { Button } from "../Button";
 import styles from "./Form.module.css";
@@ -15,6 +15,17 @@ export const Form = (props: FormProps) => {
     const { initialValue, onSubmit, onCancel } = props;
 
     const [inputValue, setInputValue] = useState(initialValue);
+    const formRef = useRef<HTMLFormElement>(null);
+
+    useEffect(() => {
+        const input = formRef.current?.querySelector("input");
+        if (!input) {
+            return;
+        }
+        input.focus();
+        const endOffset = input.value.length;
+        input.setSelectionRange(endOffset, endOffset);
+    }, []);
 
     const handleSubmit = (event: React.FormEvent<HTMLFormElement>) => {
         event.preventDefault();
@@ -41,7 +52,13 @@ export const Form = (props: FormProps) => {
     };
 
     return (
-        <form className={styles.form} onSubmit={handleSubmit} onReset={handleReset} onKeyDown={handleKeyDown}>
+        <form
+            ref={formRef}
+            className={styles.form}
+            onSubmit={handleSubmit}
+            onReset={handleReset}
+            onKeyDown={handleKeyDown}
+        >
             <Input value={inputValue} onValueChange={setInputValue} />
             <Button type="submit" variant="primary" size="sm" aria-label="Save">
                 <CheckIcon aria-hidden="true" />

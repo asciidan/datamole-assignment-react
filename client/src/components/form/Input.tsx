@@ -13,6 +13,7 @@ export const Input = (props: InputProps) => {
             type="text"
             className={styles.input}
             aria-label="Todo item label"
+            placeholder="What needs to be done?"
             value={value}
             onChange={(e) => {
                 onValueChange(e.currentTarget.value);
