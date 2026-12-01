@@ -1,7 +1,7 @@
 ---
 id: task-08b
 title: Restrained Visual Polish, Form Auto-Focus, and Relative CSS Units
-status: todo
+status: done
 service: client
 depends_on: [task-08]
 assignment_ids: [B1, B2, F1, F3, F4, F9, UI1, UI2, UI3]
@@ -28,10 +28,14 @@ Apply five restrained, human-crafted UX and visual refinements permitted by the 
 6. Add a unit test verifying `Form` auto-focuses the input on mount and re-run `make check && pnpm build && pnpm build:storybook`.
 
 ## 4. Mandatory Verification Gates
-- [ ] `make check` exits `0` (0 lint errors/warnings, 0 TS errors, all tests pass, audits pass)
-- [ ] `pnpm build && pnpm build:storybook` exit `0`
-- [ ] Zero starter prop API changes verified
-- [ ] `.plans/00-roadmap.md` and this task spec updated
+- [x] `make check` exits `0` (0 lint errors/warnings, 0 TS errors, all tests pass, audits pass)
+- [x] `pnpm build && pnpm build:storybook` exit `0`
+- [x] Zero starter prop API changes verified
+- [x] `.plans/00-roadmap.md` and this task spec updated
 
 ## 5. Execution Notes & Hand-off Log
-*(Pending execution.)*
+- Converted typography, spacing, padding, gaps, dimensions, and border-radii across all client CSS Modules and Storybook inline showcase styles to relative `rem` / `%` / `vh` units, retaining `px` strictly for 1px/2px hairline borders, focus-outline widths/offsets, and subtle box-shadow offsets.
+- Refined `Container` (`--olive-2` backdrop), `Layout` (`max-width: 40rem`, `min-height: 56vh`, `max-height: 86vh`, `padding: 1.5rem 1.75rem`, subtle layered elevation), and `Footer` quiet flat counters (`--olive-2` / `--grass-2` with hairline borders and `tabular-nums`, keeping exact `"Todo: {n}"` and `"Done: {n}"` text).
+- Updated `ListItem` to emit `data-done={isDone ? "true" : "false"}` for a pure-CSS hairline separator between active and completed groups, and aligned Delete with `variant="ghost"` at rest on row hover while revealing subtle `--red-3` / `--red-11` tint on hover and `:focus-visible`.
+- Added mount auto-focus (placing caret at the end of `initialValue`) in `Form` via `formRef` and quiet placeholder `"What needs to be done?"` in `Input`, preserving frozen `FormProps` and `InputProps` unchanged, plus a unit test in `Form.test.tsx`.
+- Verification gates: `make check` (lint, OpenAPI lint, format:check, typecheck, 21 server tests + 57 client tests, dependency audit, license audit), `pnpm build`, and `pnpm build:storybook` all exited `0`.
