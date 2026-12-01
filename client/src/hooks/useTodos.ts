@@ -52,8 +52,21 @@ export function useToggleTodoDone() {
 export function useDeleteTodo() {
     const queryClient = useQueryClient();
 
-    return useMutation<void, Error, number>({
+    return useMutation<void, Error, number, { previousTodos?: TodoItem[] }>({
         mutationFn: (id) => deleteTodo(id),
+        onMutate: async (id) => {
+            await queryClient.cancelQueries({ queryKey: TODOS_QUERY_KEY });
+            const previousTodos = queryClient.getQueryData<TodoItem[]>(TODOS_QUERY_KEY);
+            queryClient.setQueryData<TodoItem[]>(TODOS_QUERY_KEY, (current) =>
+                current ? current.filter((item) => item.id !== id) : current
+            );
+            return { previousTodos };
+        },
+        onError: (_error, _id, context) => {
+            if (context?.previousTodos !== undefined) {
+                queryClient.setQueryData(TODOS_QUERY_KEY, context.previousTodos);
+            }
+        },
         onSuccess: async () => {
             await queryClient.invalidateQueries({ queryKey: TODOS_QUERY_KEY });
         },

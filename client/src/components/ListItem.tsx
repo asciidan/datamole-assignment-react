@@ -20,6 +20,7 @@ export const ListItem = (props: LiteeItemProp) => {
     const { label, isDone, onItemLabelEdit, onItemDoneToggle, onItemDelete } = props;
     const [isEditing, setIsEditing] = useState(false);
     const [isConfirmingDelete, setIsConfirmingDelete] = useState(false);
+    const [isDeleting, setIsDeleting] = useState(false);
     const wasEditingRef = useRef(false);
     const shouldRestoreDeleteFocusRef = useRef(false);
     const editButtonRef = useRef<HTMLButtonElement>(null);
@@ -59,13 +60,19 @@ export const ListItem = (props: LiteeItemProp) => {
     };
 
     const handleDeleteCancel = () => {
+        if (isDeleting) {
+            return;
+        }
         shouldRestoreDeleteFocusRef.current = true;
         setIsConfirmingDelete(false);
     };
 
     const handleDeleteConfirm = () => {
+        if (isDeleting) {
+            return;
+        }
         shouldRestoreDeleteFocusRef.current = false;
-        setIsConfirmingDelete(false);
+        setIsDeleting(true);
         onItemDelete();
     };
 
@@ -94,6 +101,7 @@ export const ListItem = (props: LiteeItemProp) => {
                         ref={cancelDeleteButtonRef}
                         variant="secondary"
                         size="sm"
+                        disabled={isDeleting}
                         aria-label={`Cancel delete ${label}`}
                         onClick={handleDeleteCancel}
                     >
@@ -102,6 +110,7 @@ export const ListItem = (props: LiteeItemProp) => {
                     <Button
                         variant="danger"
                         size="sm"
+                        disabled={isDeleting}
                         aria-label={`Confirm delete ${label}`}
                         onClick={handleDeleteConfirm}
                     >

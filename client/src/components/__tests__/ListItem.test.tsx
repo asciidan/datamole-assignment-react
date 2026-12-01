@@ -144,7 +144,7 @@ describe("ListItem", () => {
         expect(handleLabelEdit).not.toHaveBeenCalled();
     });
 
-    it("calls onItemDelete only after confirming inline delete via click or keyboard Tab then Enter", async () => {
+    it("calls onItemDelete on confirm click without flashing back to the item row", async () => {
         const user = userEvent.setup();
         const handleLabelEdit = vi.fn();
         const handleDelete = vi.fn();
@@ -164,6 +164,24 @@ describe("ListItem", () => {
 
         await user.click(screen.getByRole("button", { name: "Confirm delete Clean desk" }));
         expect(handleDelete).toHaveBeenCalledTimes(1);
+        expect(screen.queryByRole("checkbox", { name: "Clean desk" })).not.toBeInTheDocument();
+        expect(screen.getByRole("button", { name: "Confirm delete Clean desk" })).toBeDisabled();
+        expect(handleLabelEdit).not.toHaveBeenCalled();
+    });
+
+    it("calls onItemDelete when confirming inline delete via keyboard Tab then Enter", async () => {
+        const user = userEvent.setup();
+        const handleDelete = vi.fn();
+
+        render(
+            <ListItem
+                label="Clean desk"
+                isDone={false}
+                onItemLabelEdit={vi.fn()}
+                onItemDoneToggle={vi.fn()}
+                onItemDelete={handleDelete}
+            />
+        );
 
         await user.click(screen.getByRole("button", { name: "Delete Clean desk" }));
         expect(screen.getByRole("button", { name: "Cancel delete Clean desk" })).toHaveFocus();
@@ -171,7 +189,6 @@ describe("ListItem", () => {
         expect(screen.getByRole("button", { name: "Confirm delete Clean desk" })).toHaveFocus();
         await user.keyboard("{Enter}");
 
-        expect(handleDelete).toHaveBeenCalledTimes(2);
-        expect(handleLabelEdit).not.toHaveBeenCalled();
+        expect(handleDelete).toHaveBeenCalledTimes(1);
     });
 });
