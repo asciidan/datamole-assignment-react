@@ -12,12 +12,13 @@
         "build": "pnpm -r --if-present build",
         "build:storybook": "pnpm --filter @datamole/react-assignment-client build:storybook",
         "lint": "pnpm -r --if-present lint",
+        "lint:openapi": "redocly lint api/openapi.yaml",
         "format:check": "pnpm -r --if-present format:check",
         "typecheck": "pnpm -r --if-present typecheck",
         "test": "pnpm -r --if-present test",
         "audit:deps": "pnpm audit --audit-level=high",
         "audit:licenses": "node scripts/audit-licenses.mjs",
-        "check": "pnpm lint && pnpm format:check && pnpm typecheck && pnpm test && pnpm audit:deps && pnpm audit:licenses"
+        "check": "pnpm lint && pnpm lint:openapi && pnpm format:check && pnpm typecheck && pnpm test && pnpm audit:deps && pnpm audit:licenses"
     },
     "pnpm": {
         "overrides": {
@@ -41,5 +42,8 @@
             "source-map-js@>=1.0.0 <1.2.2": "1.3.0",
             "ws@>=8.0.0 <8.21.0": "8.23.1"
         }
+    },
+    "devDependencies": {
+        "@redocly/cli": "2.86.0"
     }
 }
