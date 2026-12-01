@@ -45,7 +45,7 @@ export const ListItem = (props: LiteeItemProp) => {
 
     if (isEditing) {
         return (
-            <div className={styles.item}>
+            <div className={styles.item} data-done={isDone ? "true" : "false"}>
                 <Form initialValue={label} onSubmit={handleEditSubmit} onCancel={handleEditCancel} />
             </div>
         );
@@ -54,7 +54,7 @@ export const ListItem = (props: LiteeItemProp) => {
     const labelClassName = isDone ? `${styles.label} ${styles.labelDone}` : styles.label;
 
     return (
-        <div className={styles.item}>
+        <div className={styles.item} data-done={isDone ? "true" : "false"}>
             <Checkbox
                 id={checkboxId}
                 checked={isDone}
@@ -76,7 +76,13 @@ export const ListItem = (props: LiteeItemProp) => {
                 >
                     <Pencil1Icon aria-hidden="true" />
                 </Button>
-                <Button variant="danger" size="sm" aria-label={`Delete ${label}`} onClick={onItemDelete}>
+                <Button
+                    variant="ghost"
+                    size="sm"
+                    className={styles.deleteButton}
+                    aria-label={`Delete ${label}`}
+                    onClick={onItemDelete}
+                >
                     <TrashIcon aria-hidden="true" />
                 </Button>
             </div>

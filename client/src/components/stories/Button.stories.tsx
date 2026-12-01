@@ -91,7 +91,7 @@ export const Disabled: Story = {
 };
 
 const sectionHeadingStyle: CSSProperties = {
-    margin: "0 0 8px",
+    margin: "0 0 0.5rem",
     fontSize: "0.75rem",
     fontWeight: 600,
     letterSpacing: "0.04em",
@@ -103,7 +103,7 @@ const rowStyle: CSSProperties = {
     display: "flex",
     flexWrap: "wrap",
     alignItems: "center",
-    gap: "12px",
+    gap: "0.75rem",
 };
 
 function formatVariantLabel(variant: ButtonVariant): string {
@@ -112,7 +112,7 @@ function formatVariantLabel(variant: ButtonVariant): string {
 
 export const AllVariants: Story = {
     render: (args) => (
-        <div style={{ display: "flex", flexDirection: "column", gap: "20px" }}>
+        <div style={{ display: "flex", flexDirection: "column", gap: "1.25rem" }}>
             <section>
                 <h3 style={sectionHeadingStyle}>Variants (Medium)</h3>
                 <div style={rowStyle}>

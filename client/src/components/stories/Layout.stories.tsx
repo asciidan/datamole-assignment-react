@@ -18,7 +18,7 @@ const meta = {
                     display: "flex",
                     justifyContent: "center",
                     width: "100%",
-                    padding: "24px 16px",
+                    padding: "1.5rem 1rem",
                     backgroundColor: "var(--olive-2)",
                 }}
             >

@@ -60,16 +60,16 @@ function HoverActionsShowcase(props: HoverActionsShowcaseProps) {
     return (
         <div
             style={{
-                maxWidth: "560px",
-                padding: "16px",
+                maxWidth: "35rem",
+                padding: "1rem",
                 backgroundColor: "#ffffff",
                 border: "1px solid var(--olive-6)",
-                borderRadius: "8px",
+                borderRadius: "0.5rem",
             }}
         >
             <p
                 style={{
-                    margin: "0 0 12px",
+                    margin: "0 0 0.75rem",
                     fontSize: "0.8125rem",
                     lineHeight: 1.4,
                     color: "var(--olive-11)",
@@ -78,7 +78,7 @@ function HoverActionsShowcase(props: HoverActionsShowcaseProps) {
                 UI3 behavior: Edit and Delete actions stay hidden at rest. Hover over a row or press Tab to focus inside
                 it to reveal the right-aligned actions.
             </p>
-            <div style={{ display: "flex", flexDirection: "column", gap: "4px" }}>
+            <div style={{ display: "flex", flexDirection: "column", gap: "0.25rem" }}>
                 {rows.map((row) => (
                     <ListItem
                         key={row.id}

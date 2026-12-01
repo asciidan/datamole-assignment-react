@@ -4,13 +4,15 @@
     flex-direction: column;
 
     width: 100%;
-    max-width: 600px;
-    min-height: 50vh;
-    max-height: 85vh;
-    padding: 20px;
+    max-width: 40rem;
+    min-height: 56vh;
+    max-height: 86vh;
+    padding: 1.5rem 1.75rem;
 
     background-color: #ffffff;
     border: 1px solid var(--olive-6);
-    border-radius: 8px;
-    box-shadow: 0 1px 3px var(--black-a1);
+    border-radius: 0.5rem;
+    box-shadow:
+        0 1px 2px var(--black-a1),
+        0 8px 24px -8px var(--black-a2);
 }

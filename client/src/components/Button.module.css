@@ -3,11 +3,11 @@
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    gap: 6px;
+    gap: 0.375rem;
     flex-shrink: 0;
 
     border: 1px solid transparent;
-    border-radius: 6px;
+    border-radius: 0.375rem;
 
     font-family: inherit;
     font-weight: 500;
@@ -39,32 +39,32 @@
 }
 
 .sm {
-    min-width: 28px;
-    min-height: 28px;
-    padding: 4px 6px;
+    min-width: 1.75rem;
+    min-height: 1.75rem;
+    padding: 0.25rem 0.375rem;
     font-size: 0.8125rem;
 }
 
 .md {
-    min-width: 32px;
-    min-height: 32px;
-    padding: 6px 12px;
+    min-width: 2rem;
+    min-height: 2rem;
+    padding: 0.375rem 0.75rem;
     font-size: 0.875rem;
 }
 
 .round {
-    border-radius: 9999px;
+    border-radius: 50%;
     padding: 0;
 }
 
 .round.sm {
-    width: 28px;
-    height: 28px;
+    width: 1.75rem;
+    height: 1.75rem;
 }
 
 .round.md {
-    width: 32px;
-    height: 32px;
+    width: 2rem;
+    height: 2rem;
 }
 
 .primary {
