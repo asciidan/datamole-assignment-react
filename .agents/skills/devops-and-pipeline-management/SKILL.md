@@ -53,7 +53,7 @@ Design fast, deterministic, least-privilege, **free-tier budget-conscious** CI j
 - **Short, Low-Noise Outputs**:
   - Suppress download progress bars and update banners (`CI=true`, `NO_UPDATE_NOTIFIER=1`, `pnpm --silent` / concise Vitest reporters on pass), emitting full diagnostics only when a check fails.
 - **Budget-Efficient Job Layout** (avoid paying redundant checkout + install overhead across tiny jobs):
-  1. `security-audit`: Dedicated dependency audit job running `pnpm audit --audit-level=high` (fails the pipeline on any `high` or `critical` vulnerability).
+  1. `security-audit`: Dedicated dependency security job running `pnpm audit --audit-level=high` (fails on any `high` or `critical` vulnerability) and `pnpm audit:licenses` (lightweight production runtime SPDX license allowlist check).
   2. `verify` (single cached install): Lint, Prettier check, TypeScript typecheck (`client` + `server`), OpenAPI lint (`@redocly/cli`), Server + Client Vitest suites, headless Bruno CLI contract run, Client + Server + Storybook builds.
   3. `e2e-and-a11y`: Playwright E2E + `@axe-core/playwright` accessibility suite (Chromium only) against running client + server.
   4. `docker-verify`: Build both `client` and `server` production Docker images with GHA layer caching, verify zero `.agents`/`.plans`/`.personal`/`AGENTS.md`/`CLAUDE.md` files leaked into final layers, and run a Compose smoke check against `/health` and the client entrypoint.

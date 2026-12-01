@@ -24,6 +24,9 @@ Protect the workspace against supply-chain attacks, floating-range drift, and un
 4. **High/Critical Vulnerability Gate**:
    - Run `pnpm audit --audit-level=high` locally after dependency changes and in CI on every push/PR.
    - Any `high` or `critical` advisory fails the gate and blocks completion until remediated.
+5. **Lightweight Production License Monitoring**:
+   - Run `pnpm audit:licenses` (`scripts/audit-licenses.mjs`, zero extra npm dependencies, backed by `pnpm licenses list --prod --json`) after any runtime dependency change and inside the `security-audit` CI job.
+   - Allow standard permissive SPDX licenses (`MIT`, `ISC`, `BSD-2-Clause`, `BSD-3-Clause`, `Apache-2.0`, `0BSD`, `CC0-1.0`, `CC-BY-4.0`, `BlueOak-1.0.0`, `Python-2.0`, `Unlicense`) on production runtime dependencies; fail on strong copyleft (`GPL*`, `AGPL*`, `SSPL*`, `BUSL*`) or `UNKNOWN` licenses. Dev/test/build tooling remains unrestricted.
 
 ## 2. Safe Dependency Update Procedure
 When performing routine maintenance or addressing a security advisory:

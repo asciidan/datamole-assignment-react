@@ -30,9 +30,10 @@ All agent governance lives inside this repository with zero dependency on host-l
 | Phase 1A: Repo Hygiene, Contracts, Skills & Plans | 19:10 - 19:15 | 5 min | Human + Overseer | `38dc495`..`44c8407` | `done` |
 | Phase 1B: Harness Hardening (Review, Anti-Slop, Security, CI Budget) | 19:23 - 19:33 | 10 min | Human + Overseer | `1f61c17`..`9a03f5c` | `done` |
 | Task 01: Tooling, ESLint 9 Flat Config, Vitest & CVE Remediation | 19:33 - 19:45 | 12 min | `Task 01 Developer` -> Overseer Audit + Human Review | `93ed511`..`374b839` | `done` |
-| Process Governance: Continuous Live Logging Setup | 19:45 - 19:49 | 4 min | Human + Overseer | `docs(process)` | `done` |
+| Process Governance: Continuous Live Logging Setup | 19:45 - 19:49 | 4 min | Human + Overseer | `b4af569` | `done` |
+| Governance Polish: Prod License Audit & README Plan | 19:55 - 19:59 | 4 min | Human + Overseer | `chore(security)` + `docs(plans)` | `done` |
 
-- **Running Total Elapsed**: `46 min` active engineering time (of `360 min` / 6-hour budget; `~314 min` remaining).
+- **Running Total Elapsed**: `50 min` active engineering time (of `360 min` / 6-hour budget; `~310 min` remaining).
 
 ## 4. Live Agent Action, Delegation & Checkpoint Log
 
@@ -66,3 +67,4 @@ All agent governance lives inside this repository with zero dependency on host-l
   - Independently re-ran `pnpm audit --audit-level=high`, `pnpm lint`, and `pnpm test` (all exit 0) and inspected full Task 01 diffs with the human owner.
   - Recorded `ADR-005` for transitive security overrides and added server ESLint/Prettier enforcement into Task 02 (`374b839`), then pushed to `origin/main`.
 - **Human Checkpoint Finding**: Caught that `docs/AGENTIC_PROCESS.md` was deferred to Task 09 instead of being maintained live. Bootstrapped continuous logging immediately and codified it into `AGENTS.md` and `overseer-and-developer-workflow/SKILL.md`.
+- **Governance Polish (19:55 - 19:59)**: Added zero-dependency `scripts/audit-licenses.mjs` (`pnpm audit:licenses`, backed by `pnpm licenses list --prod --json`) to enforce a permissive SPDX allowlist on production runtime dependencies without restricting dev/build tools; codified the Task 09 `README.md` -> `docs/ASSIGNMENT.md` overhaul, tested-environment clarity (local macOS + Colima, Linux GitHub Actions CI), and non-conflicting fork attribution policy in `AGENTS.md` and Task 08/09 specs.
