@@ -1,0 +1,25 @@
+meta {
+  name: Mark Todo Item Done (S1)
+  type: http
+  seq: 5
+}
+
+post {
+  url: {{baseUrl}}/items/{{createdItemId}}/done
+  body: none
+  auth: none
+}
+
+assert {
+  res.status: eq 200
+  res.body.isDone: eq true
+  res.body.finishedAt: isNumber
+}
+
+tests {
+  test("sets isDone to true and finishedAt to a positive number", function () {
+    const body = res.getBody();
+    expect(body.isDone).to.equal(true);
+    expect(body.finishedAt).to.be.a("number").and.to.be.greaterThan(0);
+  });
+}

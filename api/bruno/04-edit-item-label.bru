@@ -1,0 +1,23 @@
+meta {
+  name: Edit Todo Item Label
+  type: http
+  seq: 4
+}
+
+patch {
+  url: {{baseUrl}}/items/{{createdItemId}}
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "label": "Updated contract test item"
+  }
+}
+
+assert {
+  res.status: eq 200
+  res.body.label: eq Updated contract test item
+  res.body.isDone: eq false
+}

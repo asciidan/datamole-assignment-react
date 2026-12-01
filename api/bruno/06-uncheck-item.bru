@@ -1,0 +1,30 @@
+meta {
+  name: Uncheck Todo Item
+  type: http
+  seq: 6
+}
+
+patch {
+  url: {{baseUrl}}/items/{{createdItemId}}
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "isDone": false
+  }
+}
+
+assert {
+  res.status: eq 200
+  res.body.isDone: eq false
+}
+
+tests {
+  test("clears finishedAt to null when unchecked", function () {
+    const body = res.getBody();
+    expect(body.isDone).to.equal(false);
+    expect(body.finishedAt).to.equal(null);
+  });
+}

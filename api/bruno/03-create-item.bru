@@ -1,0 +1,37 @@
+meta {
+  name: Create Todo Item
+  type: http
+  seq: 3
+}
+
+post {
+  url: {{baseUrl}}/items
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "label": "  Contract test todo item  "
+  }
+}
+
+vars:post-response {
+  createdItemId: res.body.id
+}
+
+assert {
+  res.status: eq 201
+  res.body.label: eq Contract test todo item
+  res.body.isDone: eq false
+  res.body.id: isNumber
+  res.body.createdAt: isNumber
+}
+
+tests {
+  test("creates item with positive createdAt timestamp", function () {
+    const body = res.getBody();
+    expect(body.createdAt).to.be.a("number").and.to.be.greaterThan(0);
+    expect(body.id).to.be.a("number").and.to.be.greaterThan(0);
+  });
+}

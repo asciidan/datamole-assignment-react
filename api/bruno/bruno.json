@@ -1,0 +1,9 @@
+{
+    "version": "1",
+    "name": "Todo Application API",
+    "type": "collection",
+    "ignore": [
+        "node_modules",
+        ".git"
+    ]
+}

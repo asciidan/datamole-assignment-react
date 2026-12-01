@@ -1,0 +1,16 @@
+meta {
+  name: Mark Missing Item Done (404)
+  type: http
+  seq: 8
+}
+
+post {
+  url: {{baseUrl}}/items/999999/done
+  body: none
+  auth: none
+}
+
+assert {
+  res.status: eq 404
+  res.body.error: eq Todo item not found
+}
