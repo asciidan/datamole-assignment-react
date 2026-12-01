@@ -5,7 +5,7 @@
 
     width: 100%;
     max-width: 40rem;
-    min-height: 56vh;
+    min-height: clamp(20rem, 38vh, 26rem);
     max-height: 86vh;
     padding: 1.5rem 1.75rem;
 
