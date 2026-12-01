@@ -43,9 +43,10 @@ All agent governance lives inside this repository with zero dependency on host-l
 | Task 08: Hardened Dockerfiles, Compose, `Makefile` & Free-Tier CI | 21:20 - 21:27 | 7 min | `Task 08 Developer` -> Overseer Audit | `12443c4`..`a9c6b08` | `done` |
 | Task 08b: Restrained Visual Polish, Auto-Focus & `rem` Units | 21:38 - 21:45 | 7 min | `Task 08b Developer` -> Overseer Audit | `4083e1c`..`3ef1ed7` | `done` |
 | Task 09: Playwright E2E + `axe-core` WCAG AA & README Overhaul | 21:45 - 21:54 | 9 min | `Task 09 Developer` -> Overseer Audit | `f608046`..`8547d70` | `done` |
-| Manual Human Sign-Off #2 Remediation (`pnpm 12`, UI & README) | 22:03 - 22:14 | 11 min | Human + `Sign-Off #2 Remediation Developer` -> Overseer Audit | `4d06dcc`..`52617da` | `done` |
+| Manual Human Sign-Off #2 Remediation (`pnpm 12`, UI & README) | 22:03 - 22:14 | 11 min | Human + `Sign-Off #2 Remediation Developer` -> Overseer Audit | `4d06dcc`..`531b3b1` | `done` |
+| Sign-Off #2 Final Polish (`Layout` height, zero-flash delete) & Close | 22:19 - 22:25 | 6 min | Human + Overseer | `style(client)` + `fix(client)` + `docs(process)` | `done` |
 
-- **Running Total Elapsed**: `138 min` (`2h 18m`) active engineering time (of `360 min` / 6-hour budget; `~3h 42m` remaining).
+- **Total Active Engineering Time**: `144 min` (`2h 24m`) of the `360 min` (6-hour) assignment budget.
 
 ## 4. Live Agent Action, Delegation & Checkpoint Log
 
@@ -123,3 +124,4 @@ All agent governance lives inside this repository with zero dependency on host-l
   - Added inline delete confirmation in `ListItem` (preserving `LiteeItemProp`, auto-focused Cancel, `Escape` focus restore, updated unit + Playwright/axe-core tests) (`a1baa4e`).
   - Hardened anti-AI-slop writing rules in `AGENTS.md` and `clean-code-and-architecture/SKILL.md` (banning ampersand-paired cliché headings and bold-lead bullet walls) and rewrote `README.md` plainly (`f8e25f7`).
 - **Verification**: `make check` (`79/79` unit/integration tests, 9/9 Bruno, 0 high/critical CVEs, 138 prod licenses), `pnpm build && pnpm build:storybook`, `make e2e` (`6/6` Chromium + axe-core), and `make docker-verify` all passed on `pnpm@12.25.1`.
+- **Final Polish & Sign-Off #2 Passed (22:19 - 22:25)**: Tightened `Layout` `min-height` to `clamp(20rem, 38vh, 26rem)` to eliminate excess vertical gap on large monitors while keeping `Footer` anchored (`B2`), and fixed a 1-frame delete-confirmation flash in `ListItem` paired with optimistic removal + error rollback in `useDeleteTodo` (with regression test; `80/80` unit/integration tests, `6/6` Playwright E2E + axe-core, `9/9` Bruno). Human signed off on the live Docker stack, Storybook, and `README.md`; tore down preview containers cleanly.
