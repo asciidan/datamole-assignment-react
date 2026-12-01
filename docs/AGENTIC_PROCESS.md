@@ -31,9 +31,11 @@ All agent governance lives inside this repository with zero dependency on host-l
 | Phase 1B: Harness Hardening (Review, Anti-Slop, Security, CI Budget) | 19:23 - 19:33 | 10 min | Human + Overseer | `1f61c17`..`9a03f5c` | `done` |
 | Task 01: Tooling, ESLint 9 Flat Config, Vitest & CVE Remediation | 19:33 - 19:45 | 12 min | `Task 01 Developer` -> Overseer Audit + Human Review | `93ed511`..`374b839` | `done` |
 | Process Governance: Continuous Live Logging Setup | 19:45 - 19:49 | 4 min | Human + Overseer | `b4af569` | `done` |
-| Governance Polish: Prod License Audit & README Plan | 19:55 - 19:59 | 4 min | Human + Overseer | `chore(security)` + `docs(plans)` | `done` |
+| Governance Polish: Prod License Audit & README Plan | 19:55 - 19:59 | 4 min | Human + Overseer | `a45d731`..`7585a6f` | `done` |
+| Task 02: TypeScript Server, `S1`, Zod & OpenAPI 3.1 | 20:00 - 20:07 | 7 min | `Task 02 Developer` -> Overseer Audit | `88193a5`..`df5265c` | `done` |
+| Task 03: Supertest Integration Suite & Bruno CLI Contracts | 20:07 - 20:15 | 8 min | `Task 03 Developer` -> Overseer Audit | `5a01684`..`25c7062` | `done` |
 
-- **Running Total Elapsed**: `50 min` active engineering time (of `360 min` / 6-hour budget; `~310 min` remaining).
+- **Running Total Elapsed**: `65 min` active engineering time (of `360 min` / 6-hour budget; `~295 min` remaining).
 
 ## 4. Live Agent Action, Delegation & Checkpoint Log
 
@@ -68,3 +70,18 @@ All agent governance lives inside this repository with zero dependency on host-l
   - Recorded `ADR-005` for transitive security overrides and added server ESLint/Prettier enforcement into Task 02 (`374b839`), then pushed to `origin/main`.
 - **Human Checkpoint Finding**: Caught that `docs/AGENTIC_PROCESS.md` was deferred to Task 09 instead of being maintained live. Bootstrapped continuous logging immediately and codified it into `AGENTS.md` and `overseer-and-developer-workflow/SKILL.md`.
 - **Governance Polish (19:55 - 19:59)**: Added zero-dependency `scripts/audit-licenses.mjs` (`pnpm audit:licenses`, backed by `pnpm licenses list --prod --json`) to enforce a permissive SPDX allowlist on production runtime dependencies without restricting dev/build tools; codified the Task 09 `README.md` -> `docs/ASSIGNMENT.md` overhaul, tested-environment clarity (local macOS + Colima, Linux GitHub Actions CI), and non-conflicting fork attribution policy in `AGENTS.md` and Task 08/09 specs.
+
+### Task 02: TypeScript Server, `S1` Endpoint, Zod Validation & OpenAPI 3.1 (20:00 - 20:07)
+- **Delegation**: Dispatched `Task 02 Developer` (`scoped-developer`) against `.plans/tasks/02-server-ts-s1-and-openapi.md`.
+- **Developer Output**:
+  - Added `server/eslint.config.mjs` (matching mechanical clean-code gates) and exact-pinned runtime/dev dependencies (`zod@4.6.7`, `swagger-ui-express@5.0.1`, `yaml@2.9.1`, root `@redocly/cli@2.86.0`) (`88193a5`).
+  - Authored `api/openapi.yaml` (OpenAPI 3.1.0, intentionally omitting `info.license` per fork attribution policy) (`267d8e0`).
+  - Migrated `server/server.js` into strict TypeScript (`server/src/types.ts`, `schemas.ts`, `app.ts`, `index.ts`) with injectable `createServer(options)`, `GET /health`, `GET /docs`, `POST /items/:id/done` (`S1` setting `isDone: true` + `finishedAt: Date.now()`), `PATCH /items/:id` clearing `finishedAt: null` on uncheck, and malformed-JSON `400` handling (`d432de9`, `df5265c`).
+- **Overseer Audit**: Independently inspected all server modules and re-ran `lint`, `format:check`, `typecheck`, `build`, `lint:openapi`, `audit:deps` (0 high/critical), and `audit:licenses` (139 permissive production packages). All passed with zero errors.
+
+### Task 03: Bruno Collection, Headless CLI Runner & Server Integration Tests (20:07 - 20:15)
+- **Delegation**: Dispatched `Task 03 Developer` (`scoped-developer`) against `.plans/tasks/03-bruno-collection-and-api-tests.md`.
+- **Developer Output**:
+  - Built 21 hermetic Vitest + Supertest integration tests in `server/src/__tests__/server.test.ts` covering CRUD, `S1`, `400`/`404` edge cases, `/health`, and `/docs` without mutating `server/db.json` (`5a01684`).
+  - Added 9-request Bruno collection under `api/bruno/` (`bruno.json`, `environments/local.bru`, `01..09-*.bru`), exact-pinned `@usebruno/cli@4.4.0` (with scoped `@faker-js/faker` override resolving high advisory `GHSA-qxc2-j82w-r537`), and `scripts/run-bruno-tests.mjs` wired to `pnpm test:contracts` (`49e80f8`, `25c7062`).
+- **Overseer Audit**: Independently re-ran Vitest (`21/21` passed in 435ms), `pnpm test:contracts` (`9/9` Bruno requests, `4/4` tests, `22/22` assertions passed in 560ms), `audit:deps`, `audit:licenses`, and confirmed `git diff server/db.json` is empty. Updated `ADR-005` with the `@faker-js/faker` override.
