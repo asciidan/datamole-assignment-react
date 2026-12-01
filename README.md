@@ -1,118 +1,85 @@
-# Datamole's React / TypeScript Assignment
+# React / TypeScript Todo Application
 
-Please, read following instructions and let us know if anything is not clear.
+Full-stack TypeScript Todo application built for the Datamole React / TypeScript technical assignment. Every required and optional task (`B1`, `B2`, `F1`-`F9`, `UI1`-`UI3`, `SB1`-`SB3`, `S1`) is implemented while preserving all starter component prop APIs and avoiding UI component libraries and Tailwind CSS.
 
-## 📋 General Rules and Requirements
+## Stack Overview
 
-- Utilize any npm package you deem suitable.
-- In case of uncertainty about our expectations, please ask.
-- If unable to resolve an issue promptly, provide a brief explanation (e.g., missing knowledge, time constraints) and proceed.
-- Adhere to all familiar code quality principles.
-- Limit time spent on our assignment to a maximum of 6 hours. If necessary, prioritize tasks.
-- Submit your work via a git repository link (e.g., GitHub).
-    - Include the time spent on the assignment in your submission.
-- Document key solutions and decisions. Briefly explain your approach and reasoning in complex areas.
+- **Client (`client/`)**: React 19, TypeScript 5.8, Vite 6, CSS Modules + Radix primitives/icons/colors, TanStack Query, Zod boundary parsing, Vitest + React Testing Library, Storybook 9 (CSF3).
+- **Server (`server/`)**: Strict TypeScript wrapper around `json-server` backed by `server/db.json`, Zod validation, custom `POST /items/:id/done` (`S1`) endpoint, `GET /health`, Swagger UI at `GET /docs/`, and Supertest integration tests.
+- **Contracts & Verification (`api/`, `e2e/`, `scripts/`)**: OpenAPI 3.1 (`api/openapi.yaml`, validated with `@redocly/cli`), headless Bruno collection (`api/bruno/`, executed via `@usebruno/cli`), Playwright Chromium E2E + `@axe-core/playwright` WCAG 2.1 AA suite, hardened multi-stage Docker images + loopback Compose stack, and GitHub Actions CI.
 
-### 🚫 Restrictions
+## Quick Start
 
-- Do not modify the API (props) of the provided components.
-- Do not use any component library (Material UI for example).
-- Do not use Tailwind CSS.
+### Prerequisites
 
-### ⏰ Time Estimation
+- Node.js `26.14.0` (pinned in `.nvmrc` and `engines.node`)
+- `pnpm@10.12.1` (managed via `corepack enable`)
+- Optional: Docker / Colima with Compose v2 for containerized runs
 
-- Start by thoroughly reading the assignment and reviewing the provided code to ensure you fully grasp the requirements.
-- Estimate the time needed to complete the assignment.
-- Email us your estimated completion time along with a realistic deadline, considering your existing commitments (e.g., work obligations, family responsibilities, vacations, or public holidays).
+### Local Development
 
-## 🤖 Agentic Development
+```bash
+pnpm install --frozen-lockfile --ignore-scripts
+pnpm dev
+```
 
-We work heavily with agentic development. We expect you to use it on this assignment.
+- Client dev server: `http://localhost:5173` (proxies `/items`, `/health`, and `/docs` to the API)
+- API server: `http://127.0.0.1:3000` (Swagger UI at `http://127.0.0.1:3000/docs/`)
+- Storybook dev server:
 
-Use whatever agentic development practices and tools you already use or want to try. There is no required approach. We are not measuring how much AI you use, but how you direct it.
+```bash
+pnpm --filter @datamole/react-assignment-client dev:storybook
+```
 
-Document your approach, tooling, and process, and submit it together with the code. How you capture and present this is up to you.
+### Docker Compose (Hardened Local Stack)
 
-We will discuss your process with you during the technical interview.
+```bash
+make up
+```
 
-## 📝 Assignment Tasks
+- Web UI (unprivileged nginx on loopback): `http://127.0.0.1:8080`
+- Swagger UI (proxied): `http://127.0.0.1:8080/docs/`
+- API server (non-root Node on loopback): `http://127.0.0.1:3000`
+- Stop and remove containers:
 
-Complete all the tasks below.
+```bash
+make down
+```
 
-### Client Application
+## Verification Commands
 
-More information about the client are in the `client/README.md`. Make sure you read them.
+All verification scripts run headlessly against isolated temporary copies of `server/db.json` so tracked seed data is never mutated.
 
-Using the provided UI components, implement the following modifications, bugfixes or new features (you can decide in what order):
+| Command | Scope |
+| :--- | :--- |
+| `make check` | ESLint, OpenAPI lint, Prettier check, TypeScript typecheck, Vitest suites, CVE/license audits, and Bruno CLI contracts |
+| `make test` | Client (Vitest + RTL) and server (Vitest + Supertest) test suites |
+| `make contracts` | OpenAPI 3.1 validation (`@redocly/cli`) + 9-request headless Bruno CLI run |
+| `make audit` | `pnpm audit --audit-level=high` (0 high/critical) and production SPDX license audit (`scripts/audit-licenses.mjs`) |
+| `make build` | Production server (`tsc`) and client (`tsc && vite build`) builds |
+| `make storybook` | Static Storybook CSF3 build (`client/storybook-static`) |
+| `make e2e` | Playwright Chromium E2E + `@axe-core/playwright` WCAG 2.1 AA suite (requires `pnpm exec playwright install chromium` once) |
+| `make docker-verify` | Builds production images, scans image layers for excluded internal files, checks loopback bindings, and smoke-tests Compose |
 
-#### Bugs
+## Architecture & Documentation
 
-- [ ] **B1**: `List` content
-    - Fix the content alignment of the non-empty `List` component.
-- [ ] **B2**: `Footer` alignment
-    - Fix the `Layout` component so the `Footer` is always attached to the bottom of the `Layout`.
+- **Original Assignment Brief & Checklist**: [`docs/ASSIGNMENT.md`](docs/ASSIGNMENT.md) (verbatim starter specification with completed task checkboxes)
+- **Agentic Development Process & Time Log**: [`docs/AGENTIC_PROCESS.md`](docs/AGENTIC_PROCESS.md) (context engineering setup, Overseer/Developer workflow, delegation checkpoints, and live time log)
+- **Roadmap & Task Traceability**: [`.plans/00-roadmap.md`](.plans/00-roadmap.md) and [`.plans/tasks/`](.plans/tasks/)
+- **Architecture Decision Records**: [`.plans/decisions.md`](.plans/decisions.md) (`ADR-001` through `ADR-006`, including canonical `isDone` in `S1`, `POST /items/:id/done`, `json-server` fidelity, client layering, security overrides, and `db.json` retention)
+- **API Contract & Bruno Collection**: [`api/openapi.yaml`](api/openapi.yaml) and [`api/bruno/`](api/bruno/)
+- **Agent Governance Contracts**: [`AGENTS.md`](AGENTS.md), [`client/AGENTS.md`](client/AGENTS.md), [`server/AGENTS.md`](server/AGENTS.md), and [`.agents/skills/`](.agents/skills/)
 
-_Fix all other bugs and visual imperfections you find._
+## Time Spent
 
-#### Features
+Active engineering time is tracked continuously per phase and task against the 6-hour assignment budget in the live table inside [`docs/AGENTIC_PROCESS.md`](docs/AGENTIC_PROCESS.md#3-live-time-tracking-log-6-hour-assignment-budget).
 
-- [ ] **F1**: Default values in `Footer`
-    - Modify the counters in `Footer` to show 0 when no value(s) are passed.
-- [ ] **F2**: Load todo items
-    - After opening the application, todo items should be loaded from the server
-    - The todo items should be displayed in the `List` component.
-- [ ] **F3**: Add a todo item
-    - Implement logic, which toggles visibility between the "add" button in the `Header` and a `Form` component.
-    - Entering a value inside the `Form` component and submitting it should create a new todo item.
-    - Data should be persisted on the server via an API call.
-- [ ] **F4**: Edit a todo item's label
-    - Implement logic, which toggles visibility between the "edit" button in the `ListItem` and a `Form` component.
-    - Entering a value inside the `Form` component and submitting it should edit the existing todo item.
-    - Changes to the data should be persisted on the server via an API call.
-- [ ] **F5**: Complete a todo item
-    - After clicking on the checkbox in the `ListItem`, the todo item should toggle between "done" and "todo" states.
-    - Changes to the data should be persisted on the server via an API call.
-- [ ] **F6**: Delete a todo item
-    - After clicking the "delete" button in the `ListItem`, the todo item should be deleted.
-    - Changes to the data should be persisted on the server via an API call.
-- [ ] **F7**: Sort the todo items
-    - Sort the list of the todo items:
-        - "todo" items (not "done") should be displayed first,
-        - after that, items should be sorted by their creation date, descending.
-- [ ] **F8**: Count the todo items
-    - Show a number of the "todo"/"done" items in the `Footer`.
-- [ ] **F9**: `Button` component
-    - Create a `Button` component and use it instead of HTML `button` elements.
+## Tested Environments
 
-#### Styling
+- **Local Development & Containers**: Verified on macOS (Apple Silicon) with Node.js `26.14.0`, `pnpm@10.12.1`, and Colima Docker runtime.
+- **Continuous Integration**: Verified automatically on Linux (`ubuntu-latest`) via GitHub Actions (`.github/workflows/ci.yml`), running security/license audits, lint/typecheck/tests/contracts/builds, Playwright Chromium E2E + axe-core accessibility checks, and Docker BuildKit verification.
+- Built with standard cross-platform Node.js, Vite, Docker, and pnpm tooling.
 
-- [ ] **UI1**: `Header` "add" button alignment
-    - The "add" button should be aligned to the right in the `Header` component.
-- [ ] **UI2**: `ListItem` actions alignment
-    - Action buttons in the `ListItem` component should be aligned to the right.
-- [ ] **UI3**: `ListItem` actions visibility
-    - Action buttons in the `ListItem` component should be visible only when hovering over the `ListItem`.
+## Repository Scope & Attribution
 
-#### Stories (optional tasks)
-
-- [ ] **SB1**: Add a story/stories for the `Layout` component.
-- [ ] **SB2**: Add stories showing available `Button` variants.
-- [ ] **SB3**: Add a story showcasing the `ListItem` actions visibility change on hover (implemented in _"UI3"_).
-
-### Server
-
-- [ ] **S1**: Implement a custom endpoint for marking single todo item as "done". Calling this endpoint sets the `done` field to `true` and the `finishedAt` field to current time. Use this new endpoint in the client.
-
-## Additional Comments
-
-- Feel free to do any visual modifications that - in your opinion - improve the design of the application.
-- Feel free to install and use any public package you may need.
-
-### GitHub
-
-- Do your best to use atomic commits.
-- In each commit that solves (fully or partly) one of the tasks above, add the task's id into the commit message. For example: _"B1: fix typo in ..."_.
-
-### Storybook
-
-- We use the Storybook's format CSF3, but you can use the older version of the CSF format if you are more familiar with it.
+This repository is a technical interview-assignment fork of `datamole-ai/assignments-react`. Original starter code copyright remains with upstream; no conflicting root `LICENSE` file has been added.
