@@ -3,6 +3,7 @@ packages:
   - server
 
 ignoredBuiltDependencies:
+  - "@scarf/scarf"
   - esbuild
 
 overrides:

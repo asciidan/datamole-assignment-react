@@ -15,7 +15,7 @@ COPY server/tsconfig.json ./server/tsconfig.json
 COPY server/src ./server/src
 
 RUN pnpm --filter @datamole/react-assignment-server build \
-    && pnpm --filter @datamole/react-assignment-server deploy --prod --legacy /deploy
+    && pnpm --filter @datamole/react-assignment-server deploy --prod --legacy --ignore-scripts /deploy
 
 FROM node:26-alpine AS prod
 WORKDIR /app
