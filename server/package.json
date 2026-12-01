@@ -4,9 +4,20 @@
     "version": "1.0.0",
     "scripts": {
         "start": "node server.js",
-        "dev": "node --watch server.js"
+        "dev": "node --watch server.js",
+        "typecheck": "tsc --noEmit",
+        "test": "vitest run --passWithNoTests",
+        "test:watch": "vitest"
     },
     "dependencies": {
-        "json-server": "^0.17.4"
+        "json-server": "0.17.4"
+    },
+    "devDependencies": {
+        "@types/node": "26.6.11",
+        "@types/supertest": "7.2.1",
+        "supertest": "7.3.2",
+        "tsx": "4.23.15",
+        "typescript": "5.8.3",
+        "vitest": "4.1.12"
     }
 }
