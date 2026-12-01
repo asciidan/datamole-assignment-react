@@ -7,6 +7,7 @@ depends_on: []
 assignment_ids: []
 skills:
   - .agents/skills/clean-code-and-architecture/SKILL.md
+  - .agents/skills/dependency-maintenance-and-security/SKILL.md
   - .agents/skills/overseer-and-developer-workflow/SKILL.md
 ---
 
@@ -21,9 +22,9 @@ Establish a clean, deterministic monorepo quality baseline before writing applic
 
 ## 3. Implementation Steps
 1. Migrate `client/.eslintrc.cjs` to `client/eslint.config.mjs` compatible with ESLint 9 + `@typescript-eslint` v8 + `eslint-plugin-storybook` + `eslint-config-prettier`, and enable mechanical clean-code gates (`max-depth: ["error", 2]`, `max-lines: ["error", { max: 300, skipBlankLines: true, skipComments: true }]`, `no-nested-ternary: "error"`, `no-else-return: "error"`).
-2. Add Vitest + Testing Library (`vitest`, `jsdom`, `@testing-library/react`, `@testing-library/user-event`, `@testing-library/jest-dom`) to `client/` and Vitest + Supertest (`vitest`, `supertest`, `@types/supertest`) to `server/`.
-3. Add canonical scripts to root `package.json` (`dev`, `build`, `build:storybook`, `lint`, `format:check`, `typecheck`, `test`, `check`).
-4. Run `pnpm install` and verify baseline `pnpm lint` and `pnpm typecheck` diagnostics.
+2. Add Vitest + Testing Library (`vitest`, `jsdom`, `@testing-library/react`, `@testing-library/user-event`, `@testing-library/jest-dom`) to `client/` and Vitest + Supertest (`vitest`, `supertest`, `@types/supertest`) to `server/` with exact pinned versions (zero `^`/`~`, honoring `.npmrc` `save-exact=true` and `ignore-scripts=true`).
+3. Add `"engines": { "node": ">=26.14.0 <27" }` and canonical scripts to root `package.json` (`dev`, `build`, `build:storybook`, `lint`, `format:check`, `typecheck`, `test`, `audit:deps`, `check`).
+4. Pin existing floating ranges cleanly where appropriate, run `pnpm install --ignore-scripts`, and verify baseline `pnpm lint`, `pnpm typecheck`, and `pnpm audit --audit-level=high`.
 
 ## 4. Mandatory Verification Gates
 - [ ] `pnpm install` succeeds cleanly with updated `pnpm-lock.yaml`

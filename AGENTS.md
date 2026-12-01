@@ -18,13 +18,15 @@ Full-stack TypeScript Todo application built with a strict, self-contained agent
 - **Canonical `S1` Field (`ADR-001`, `ADR-003`)**: `POST /items/:id/done` sets `isDone: true` and `finishedAt: Date.now()` and returns the updated item (`200 OK`, `404` if missing, `400` if ID is invalid). Unchecking an item via `PATCH /items/:id` sets `isDone: false` and clears `finishedAt: null`.
 - **Clean Code & Layering (`clean-code-and-architecture`)**: Validate untrusted inputs once at outer boundaries with Zod (`Parse, Don't Validate`). Trust internal types, ban silent fallbacks and narrator comments, use early returns (`max nesting <= 2`), extract types/contracts into dedicated files, and keep source files `<= 200` lines (`300` hard split).
 - **Formatting & Style**: Enforce `.editorconfig` and `.prettierrc` (`tabWidth: 4`, `semi: true`, `printWidth: 120`, `trailingComma: "es5"`, LF trailing newlines) plus mechanical ESLint gates (`max-depth: 2`, `max-lines: 300`, `no-nested-ternary`, `no-else-return`).
-- **Container & Pipeline Hardening (`devops-and-pipeline-management`)**: Bind local Docker ports strictly to `127.0.0.1`, enforce non-root `USER`, `read_only: true` where compatible, `cap_drop: [ALL]`, explicit `HEALTHCHECK`, and a strict `.dockerignore` excluding `.agents/`, `.plans/`, `AGENTS.md`, `CLAUDE.md`, and `.personal/`.
+- **Node.js & pnpm Supply-Chain Security (`dependency-maintenance-and-security`)**: Pin current active Node.js LTS (`26.14.0` in `.nvmrc`, `engines.node`, Docker `node:26`, and CI), enforce `.npmrc` (`ignore-scripts=true`, `save-exact=true`), install with `--frozen-lockfile --ignore-scripts`, pin exact versions for all new/updated dependencies, and fail CI on `high`/`critical` vulnerabilities (`pnpm audit --audit-level=high`).
+- **Container & Pipeline Hardening (`devops-and-pipeline-management`)**: Bind local Docker ports strictly to `127.0.0.1`, enforce non-root `USER`, `read_only: true` where compatible, `cap_drop: [ALL]`, explicit `HEALTHCHECK`, strict `.dockerignore` excluding `.agents/`, `.plans/`, `AGENTS.md`, `CLAUDE.md`, and `.personal/`, and free-tier budget-efficient GitHub Actions CI (`concurrency` cancel-in-progress, caching, concise logs).
 - **Anti-AI-Slop Prose & Character Policy**: Never use emojis, em dashes (`U+2014`), decorative smart quotes, or generic AI-buzzword prose (e.g. "delve", "tapestry", "seamless", "robust", "cutting-edge", "elevate", "game-changer") in code, comments, UI copy, `.plans/`, documentation, or commit messages. Write plain, concrete engineering English.
 - **Repository Self-Containment**: Never reference local workstation paths, external private repositories, or host-global skills anywhere in this repository.
 
 ## 3. Canonical Workspace Commands
 *(Root scripts and `Makefile` targets are bootstrapped in Task 01 and Task 08.)*
-- Install dependencies: `pnpm install --frozen-lockfile`
+- Install dependencies: `pnpm install --frozen-lockfile --ignore-scripts`
+- Audit dependencies (fails on high/critical): `pnpm audit --audit-level=high`
 - Run full verification gate: `make check` (or `pnpm check`)
 - Run lint + typecheck + unit/integration tests: `pnpm lint && pnpm typecheck && pnpm test`
 - Validate OpenAPI + Bruno collection: `pnpm test:contracts`
@@ -37,7 +39,8 @@ Always read the applicable skill `SKILL.md` before designing, coding, reviewing,
 - `.agents/skills/clean-code-and-architecture/SKILL.md`: Clean code, Parse-Don't-Validate, early returns, file size limits, pragmatic layered architecture.
 - `.agents/skills/overseer-and-developer-workflow/SKILL.md`: Architect/Overseer review & gate auditing vs. scoped Developer task execution, doc-sync, and Git workflow.
 - `.agents/skills/multi-agent-code-review/SKILL.md`: Overseer-led non-overlapping multi-agent code review with verification re-review pass and Blockers / Suggestions / Nitpicks synthesis.
-- `.agents/skills/devops-and-pipeline-management/SKILL.md`: Multi-stage Docker hardening, Compose profiles, GitHub Actions CI, OpenAPI + Bruno contract gates.
+- `.agents/skills/devops-and-pipeline-management/SKILL.md`: Multi-stage Docker hardening, Compose profiles, free-tier efficient GitHub Actions CI, OpenAPI + Bruno contract gates.
+- `.agents/skills/dependency-maintenance-and-security/SKILL.md`: Node.js 26 LTS pinning, pnpm `ignore-scripts` and exact version pinning, high/critical CVE audit gate, safe update workflow.
 - `.agents/skills/ui-craft-and-accessibility/SKILL.md`: CSS Modules styling, anti-AI-slop visual rules, prop-API preservation, WCAG 2.1 AA / keyboard accessibility, Storybook CSF3.
 
 ## 5. Development Execution Protocol (`.plans/` & Git)
@@ -64,5 +67,6 @@ Load only the files needed for your current task:
 | Client component contracts, state, CSS Modules, a11y | `client/AGENTS.md`, `.agents/skills/ui-craft-and-accessibility/SKILL.md` |
 | Server routes, Zod schemas, OpenAPI, Bruno contracts | `server/AGENTS.md`, `api/openapi.yaml` |
 | Docker, Compose, Makefile, GitHub Actions CI | `.agents/skills/devops-and-pipeline-management/SKILL.md` |
+| Node.js/pnpm security, version pinning, dependency updates | `.agents/skills/dependency-maintenance-and-security/SKILL.md` |
 | Multi-agent review, handoffs, and commit hygiene | `.agents/skills/overseer-and-developer-workflow/SKILL.md`, `.agents/skills/multi-agent-code-review/SKILL.md` |
 | Agentic workflow narrative for interview review | `docs/AGENTIC_PROCESS.md` |

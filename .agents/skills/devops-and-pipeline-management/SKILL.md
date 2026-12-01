@@ -14,7 +14,8 @@ Ensure the application builds, tests, validates contracts, and runs reproducibly
 ## 1. Multi-Stage Dockerfiles & Hardening
 1. **BuildKit & Layer Hygiene**:
    - Start every Dockerfile with `# syntax=docker/dockerfile:1.7`.
-   - Pin active Node LTS base images (`node:22-alpine` or `node:22-slim` / `node:24-slim` matched across CI and Docker; align with `packageManager: pnpm@10.12.1` via `corepack enable`).
+   - Pin the current active Node.js LTS base image matching `.nvmrc` (`node:26-alpine` or `node:26-slim`) and align `pnpm@10.12.1` via `corepack enable`.
+   - Always pass `--frozen-lockfile --ignore-scripts` on `pnpm install` inside Docker builds.
    - Separate `deps` / `builder` stages from minimal `prod` runtime stages.
 2. **Production Runtime Hardening**:
    - **Server (`server/Dockerfile`)**: Multi-stage TypeScript build (`pnpm build`), prune devDependencies, run compiled JS as non-root `USER node`, expose port `3000`, and define a `HEALTHCHECK` against `http://127.0.0.1:3000/health` (using Node's built-in `fetch`, requiring zero `curl`).
@@ -41,15 +42,21 @@ Ensure the application builds, tests, validates contracts, and runs reproducibly
    - Execute headlessly in CI via `@usebruno/cli` (`bru run`) against a disposable temporary server instance so `server/db.json` is never polluted during automated runs.
 
 ## 4. GitHub Actions CI Pipeline (`.github/workflows/ci.yml`)
-Design fast, deterministic, least-privilege CI jobs triggered on `push` and `pull_request`:
+Design fast, deterministic, least-privilege, **free-tier budget-conscious** CI jobs triggered on `push` and `pull_request`:
 - Explicit top-level `permissions: { contents: read }`.
-- Enable pnpm store caching (`actions/setup-node` + `pnpm/action-setup`).
-- Split verification into clear, parallelizable jobs with fast failure feedback:
-  1. `quality`: ESLint, Prettier check, TypeScript typecheck (`client` + `server`), and OpenAPI lint (`@redocly/cli`).
-  2. `unit-and-contracts`: Server Vitest + Supertest integration tests, Client Vitest + RTL tests, and headless Bruno CLI collection run against an ephemeral server.
-  3. `build-and-storybook`: Client production build, Server TypeScript build, and Storybook static build.
-  4. `e2e-and-a11y`: Playwright E2E + `@axe-core/playwright` accessibility suite against running client + server.
-  5. `docker-verify`: Build both `client` and `server` production Docker images, verify no `.agents`/`.plans`/`.personal`/`AGENTS.md` files leaked into final layers, and run a Compose smoke check against `/health` and the client entrypoint.
+- Enable `concurrency` (`group: ci-${{ github.ref }}`, `cancel-in-progress: true`) so rapid follow-up pushes immediately cancel superseded runs and save free-tier runner minutes.
+- Read Node version from `.nvmrc` (`node-version-file: .nvmrc`) and always install with `pnpm install --frozen-lockfile --ignore-scripts`.
+- **Effective Caching**:
+  - Cache the pnpm store via `actions/setup-node` (`cache: pnpm`).
+  - Cache Playwright Chromium binaries keyed on `pnpm-lock.yaml` hash (install Chromium only, never Firefox/WebKit).
+  - Use Docker BuildKit GitHub Actions cache (`cache-from: type=gha`, `cache-to: type=gha,mode=max`) for image builds.
+- **Short, Low-Noise Outputs**:
+  - Suppress download progress bars and update banners (`CI=true`, `NO_UPDATE_NOTIFIER=1`, `pnpm --silent` / concise Vitest reporters on pass), emitting full diagnostics only when a check fails.
+- **Budget-Efficient Job Layout** (avoid paying redundant checkout + install overhead across tiny jobs):
+  1. `security-audit`: Dedicated dependency audit job running `pnpm audit --audit-level=high` (fails the pipeline on any `high` or `critical` vulnerability).
+  2. `verify` (single cached install): Lint, Prettier check, TypeScript typecheck (`client` + `server`), OpenAPI lint (`@redocly/cli`), Server + Client Vitest suites, headless Bruno CLI contract run, Client + Server + Storybook builds.
+  3. `e2e-and-a11y`: Playwright E2E + `@axe-core/playwright` accessibility suite (Chromium only) against running client + server.
+  4. `docker-verify`: Build both `client` and `server` production Docker images with GHA layer caching, verify zero `.agents`/`.plans`/`.personal`/`AGENTS.md`/`CLAUDE.md` files leaked into final layers, and run a Compose smoke check against `/health` and the client entrypoint.
 
 ## 5. Canonical `Makefile`
 Expose thin, self-documenting targets (`make help`, `make check`, `make test`, `make contracts`, `make e2e`, `make up`, `make down`, `make docker-verify`) so reviewers and agents run the exact same commands locally and in CI.

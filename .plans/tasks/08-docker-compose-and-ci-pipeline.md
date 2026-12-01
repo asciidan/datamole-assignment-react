@@ -7,6 +7,7 @@ depends_on: [task-03, task-07]
 assignment_ids: []
 skills:
   - .agents/skills/devops-and-pipeline-management/SKILL.md
+  - .agents/skills/dependency-maintenance-and-security/SKILL.md
 ---
 
 # Task 08: Hardened Dockerfiles, Compose Stack, Makefile, and GitHub Actions CI
@@ -20,10 +21,10 @@ Containerize both `server` and `client` with hardened multi-stage production Doc
 
 ## 3. Implementation Steps
 1. Create strict root `.dockerignore` excluding git metadata, `.personal/`, `.agents/`, `.plans/`, `AGENTS.md`, `CLAUDE.md`, build outputs, and node_modules.
-2. Create `server/Dockerfile` (multi-stage Node LTS + pnpm build -> pruned non-root `USER node` runtime with built-in Node `fetch` `HEALTHCHECK` against `127.0.0.1:3000/health`).
-3. Create `client/Dockerfile` + `client/nginx.conf` (multi-stage Vite build -> `nginxinc/nginx-unprivileged` on port `8080` proxying `/items`, `/health`, and `/docs` to `server:3000` with SPA fallback and security headers).
+2. Create `server/Dockerfile` (multi-stage `node:26-alpine` + `pnpm install --frozen-lockfile --ignore-scripts` build -> pruned non-root `USER node` runtime with built-in Node `fetch` `HEALTHCHECK` against `127.0.0.1:3000/health`).
+3. Create `client/Dockerfile` + `client/nginx.conf` (multi-stage `node:26-alpine` Vite build -> `nginxinc/nginx-unprivileged` on port `8080` proxying `/items`, `/health`, and `/docs` to `server:3000` with SPA fallback and security headers).
 4. Create root `compose.yaml` (`127.0.0.1:8080:8080` client, `127.0.0.1:3000:3000` server, `cap_drop: [ALL]`, `no-new-privileges:true`, `read_only: true` + `tmpfs`, healthy dependency ordering).
-5. Create `Makefile` (`help`, `check`, `test`, `contracts`, `e2e`, `up`, `down`, `docker-verify`) and `.github/workflows/ci.yml` with parallel verification jobs.
+5. Create `Makefile` (`help`, `check`, `test`, `contracts`, `audit`, `e2e`, `up`, `down`, `docker-verify`) and free-tier budget-efficient `.github/workflows/ci.yml` (`concurrency` cancel-in-progress, `.nvmrc` Node 26, pnpm/BuildKit/Playwright caching, concise logs, dedicated `security-audit` job running `pnpm audit --audit-level=high`, `verify`, `e2e-and-a11y`, and `docker-verify`).
 6. Verify Docker production builds, image leak inspection (zero agent/personal files inside layers), live `compose` healthcheck + API/UI smoke test, and clean teardown.
 
 ## 4. Mandatory Verification Gates
