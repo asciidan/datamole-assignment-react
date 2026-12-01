@@ -1,21 +1,29 @@
-import { Meta, StoryObj } from "@storybook/react";
+import type { Meta, StoryObj } from "@storybook/react-vite";
+import { action } from "storybook/actions";
 
 import { Form } from "../Form";
 
 const meta = {
     title: "Form/Form",
     component: Form,
-    argTypes: {
-        onCancel: { action: "cancelled" },
-        onSubmit: { action: "submitted" },
+    args: {
+        onCancel: action("cancelled"),
+        onSubmit: action("submitted"),
     },
-} as Meta<typeof Form>;
+} satisfies Meta<typeof Form>;
 
 export default meta;
-type Story = StoryObj<typeof Form>;
+
+type Story = StoryObj<typeof meta>;
 
 export const Default: Story = {
     args: {
         initialValue: "",
+    },
+};
+
+export const WithInitialValue: Story = {
+    args: {
+        initialValue: "Buy groceries",
     },
 };

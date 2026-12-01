@@ -40,12 +40,5 @@ export default [
             ],
         },
     },
-    {
-        files: ["**/*.stories.{ts,tsx}"],
-        rules: {
-            // Starter stories import Meta/StoryObj from @storybook/react; kept as warning until Task 07 updates stories.
-            "storybook/no-renderer-packages": "warn",
-        },
-    },
     eslintConfigPrettier,
 ];

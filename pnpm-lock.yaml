@@ -67,9 +67,6 @@ importers:
       '@eslint/js':
         specifier: 9.39.5
         version: 9.39.5
-      '@storybook/addon-actions':
-        specifier: 9.0.8
-        version: 9.0.8
       '@storybook/addon-links':
         specifier: 9.1.21
         version: 9.1.21(react@19.1.0)(storybook@9.1.21(@testing-library/dom@10.4.0)(prettier@3.6.2)(vite@6.4.6(@types/node@26.6.11)(tsx@4.23.15)(yaml@2.9.1)))
@@ -1592,9 +1589,6 @@ packages:
 
   '@standard-schema/spec@1.1.0':
     resolution: {integrity: sha512-l2aFy5jALhniG5HgqrD6jXLi/rUWrKvqN/qJx6yoJsgKhblVd+iqqU4RCXavm/jPityDo5TCvKMnpjKnOriy0w==}
-
-  '@storybook/addon-actions@9.0.8':
-    resolution: {integrity: sha512-LFePu7PPnWN0Il/uoUpmA5T0J0C7d6haJIbg0pXrjxW2MQVSYXE4S4LSUz8fOImltBDV3xAl6tLPYHFj6VcrOA==}
 
   '@storybook/addon-links@9.1.21':
     resolution: {integrity: sha512-znV4zMRk1JT3/ThK314ot9RUaq60Sms+sVEbcp5TB47OSnrMnanlUUMTW+B2no9Dl4XtVzK5PStLeQ0XhDpXfA==}
@@ -6047,8 +6041,6 @@ snapshots:
       tslib: 2.8.1
 
   '@standard-schema/spec@1.1.0': {}
-
-  '@storybook/addon-actions@9.0.8': {}
 
   '@storybook/addon-links@9.1.21(react@19.1.0)(storybook@9.1.21(@testing-library/dom@10.4.0)(prettier@3.6.2)(vite@6.4.6(@types/node@26.6.11)(tsx@4.23.15)(yaml@2.9.1)))':
     dependencies:

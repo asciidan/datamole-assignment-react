@@ -1,13 +1,19 @@
-import { Meta, StoryObj } from "@storybook/react";
+import type { Meta, StoryObj } from "@storybook/react-vite";
+import { action } from "storybook/actions";
 
 import { Input } from "../Input";
 
 const meta = {
     title: "Form/Input",
     component: Input,
-} as Meta<typeof Input>;
+    args: {
+        onValueChange: action("value changed"),
+    },
+} satisfies Meta<typeof Input>;
+
 export default meta;
-type Story = StoryObj<typeof Input>;
+
+type Story = StoryObj<typeof meta>;
 
 export const Default: Story = {
     args: {

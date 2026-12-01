@@ -1,16 +1,19 @@
-import { Meta, StoryObj } from "@storybook/react";
+import type { Meta, StoryObj } from "@storybook/react-vite";
+import { action } from "storybook/actions";
 
 import { Header } from "../Header";
 
 const meta = {
     title: "Header",
     component: Header,
-    argTypes: {
-        onItemAdd: { action: "item added" },
+    args: {
+        onItemAdd: action("item added"),
     },
-} as Meta<typeof Header>;
+} satisfies Meta<typeof Header>;
+
 export default meta;
-type Story = StoryObj<typeof Header>;
+
+type Story = StoryObj<typeof meta>;
 
 export const Default: Story = {
     args: {
