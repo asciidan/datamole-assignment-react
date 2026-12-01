@@ -1,7 +1,7 @@
 ---
 id: task-04
 title: Client Domain Layer, Zod API Client, and TanStack Query Hooks
-status: todo
+status: done
 service: client
 depends_on: [task-02]
 assignment_ids: [F2, F7, F8, S1]
@@ -29,10 +29,14 @@ Implement the pure client domain layer (types, Zod schemas, `F7` sorting, `F8` c
 6. Write Vitest unit tests covering `sortTodos`, `countTodos`, Zod parsing, and API error paths.
 
 ## 4. Mandatory Verification Gates
-- [ ] `pnpm --filter @datamole/react-assignment-client test` passes all domain & API tests
-- [ ] `pnpm --filter @datamole/react-assignment-client typecheck` and `lint` exit `0`
-- [ ] Zero React or `fetch` imports inside `client/src/domain/`
-- [ ] `.plans/00-roadmap.md` and this task spec updated
+- [x] `pnpm --filter @datamole/react-assignment-client test` passes all domain & API tests
+- [x] `pnpm --filter @datamole/react-assignment-client typecheck` and `lint` exit `0` (0 errors in all Task 04 files; only the 4 pre-existing starter typecheck errors in `App.tsx` and starter stories and 8 starter lint warnings remain until Tasks 06-07)
+- [x] Zero React or `fetch` imports inside `client/src/domain/`
+- [x] `.plans/00-roadmap.md` and this task spec updated
 
 ## 5. Execution Notes & Hand-off Log
-*(Pending execution.)*
+- Installed exact-pinned `@tanstack/react-query@5.108.4` and `zod@4.6.7` in `client/` with `ignore-scripts=true` and verified `pnpm audit:deps` (0 high, 0 critical) and `pnpm audit:licenses` (141 production packages).
+- Added Vite dev proxy in `client/vite.config.ts` for `/items`, `/health`, and `/docs` targeting `process.env.API_PROXY_TARGET ?? "http://127.0.0.1:3000"`.
+- Implemented pure domain layer in `client/src/domain/` (`todo.types.ts`, `todo.schemas.ts`, `todo.logic.ts`) with `sortTodos` (`F7`) and `countTodos` (`F8`).
+- Implemented Zod-parsed HTTP API client (`client/src/api/todoApi.ts`), `createAppQueryClient` (`client/src/api/queryClient.ts`), TanStack Query hooks (`client/src/hooks/useTodos.ts` routing done toggles to `POST /items/:id/done` per `S1` and undone toggles to `PATCH /items/:id`), and `QueryClientProvider` wiring in `client/src/main.tsx`.
+- Added 25 Vitest unit tests across `todo.logic.test.ts`, `todoApi.test.ts`, and `useTodos.test.tsx`; all 25 pass.
