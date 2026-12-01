@@ -1,9 +1,19 @@
 .footer {
+    box-sizing: border-box;
     display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 20px;
+    flex-shrink: 0;
 
-    margin-top: 15px;
-    padding-top: 15px;
+    margin-top: auto;
+    padding-top: 12px;
 
-    border-top: 1px solid;
-    border-color: var(--olive-6);
+    border-top: 1px solid var(--olive-6);
+    color: var(--olive-11);
+    font-size: 0.875rem;
+}
+
+.counter {
+    font-variant-numeric: tabular-nums;
 }

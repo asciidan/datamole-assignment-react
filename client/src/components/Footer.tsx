@@ -1,4 +1,3 @@
-import React from "react";
 import styles from "./Footer.module.css";
 
 type FooterProps = {
@@ -7,12 +6,12 @@ type FooterProps = {
 };
 
 export const Footer = (props: FooterProps) => {
-    const { todoItems, doneItems } = props;
+    const { todoItems = 0, doneItems = 0 } = props;
 
     return (
         <footer className={styles.footer}>
-            Todo: {todoItems}
-            Done: {todoItems}
+            <span className={styles.counter}>Todo: {todoItems}</span>
+            <span className={styles.counter}>Done: {doneItems}</span>
         </footer>
     );
 };
