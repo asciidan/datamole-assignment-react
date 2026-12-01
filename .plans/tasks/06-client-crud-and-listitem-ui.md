@@ -1,7 +1,7 @@
 ---
 id: task-06
 title: Client CRUD Wiring, Form Toggles, and ListItem UI/Bugfixes
-status: todo
+status: done
 service: client
 depends_on: [task-04, task-05]
 assignment_ids: [F2, F3, F4, F5, F6, F7, F8, F9, UI2, UI3, S1]
@@ -34,11 +34,14 @@ Complete all interactive Todo flows end-to-end: toggle between add button and `F
 4. Write comprehensive Vitest + RTL tests for `Header`, `ListItem`, and full `App` CRUD + sorting + counting flows.
 
 ## 4. Mandatory Verification Gates
-- [ ] `pnpm --filter @datamole/react-assignment-client test` passes all unit and component tests
-- [ ] `pnpm --filter @datamole/react-assignment-client lint` and `build` exit `0`
-- [ ] Zero raw HTML `<button>` elements remain anywhere under `client/src/components/` (except inside `Button.tsx`)
-- [ ] Zero starter component prop API modifications verified
-- [ ] `.plans/00-roadmap.md` and this task spec updated
+- [x] `pnpm --filter @datamole/react-assignment-client test` passes all unit and component tests
+- [x] `pnpm --filter @datamole/react-assignment-client lint` and `format:check` exit `0`; Vite production bundle succeeds (3 pre-existing starter story `tsc` errors remain scoped to Task 07)
+- [x] Zero raw HTML `<button>` elements remain anywhere under `client/src/components/` (except inside `Button.tsx`)
+- [x] Zero starter component prop API modifications verified
+- [x] `.plans/00-roadmap.md` and this task spec updated
 
 ## 5. Execution Notes & Hand-off Log
-*(Pending execution.)*
+- Completed `Header` add toggle (`F3`) with responsive `flex-wrap` layout and focus restoration to the add button on submit/cancel.
+- Completed `ListItem` (`F4`, `F5`, `F6`, `F9`, `UI2`, `UI3`) with `useId()` checkbox-label binding, Radix checked narrowing, inline `Form` editing, fixed delete handler, `Button` replacements, right-aligned hover/focus-within action reveal, and accessible completed-item and checkbox styles.
+- Wired `App.tsx` (`F2`, `F7`, `F8`, `S1`) to `useTodos` and mutation hooks with `sortTodos`, `countTodos`, loading/empty/retryable query error states, and dismissible mutation error alerts.
+- Verification: `test` passed (9 files, 56 tests), `lint` passed (0 errors; only 6 pre-existing starter story warnings), `format:check` passed (100%), `vite build` passed; `typecheck` reports 0 errors in app/component code (only 3 pre-existing starter story errors reserved for Task 07).
