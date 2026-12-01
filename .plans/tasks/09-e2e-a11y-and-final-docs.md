@@ -1,7 +1,7 @@
 ---
 id: task-09
 title: Playwright E2E + Axe Accessibility Suite and Final Process Documentation
-status: todo
+status: done
 service: root
 depends_on: [task-08]
 assignment_ids: [B1, B2, F1, F2, F3, F4, F5, F6, F7, F8, F9, UI1, UI2, UI3, SB1, SB2, SB3, S1]
@@ -39,12 +39,16 @@ Add end-to-end Playwright + `@axe-core/playwright` verification covering every u
 5. Run the full `make check` + `pnpm test:e2e` + `make docker-verify` sweep.
 
 ## 4. Mandatory Verification Gates
-- [ ] `pnpm check` (lint, format check, typecheck, unit/integration tests, OpenAPI + Bruno contracts, client/server/Storybook builds) exits `0`
-- [ ] `pnpm test:e2e` passes all E2E and `axe-core` WCAG 2.1 AA assertions with zero violations
-- [ ] `make docker-verify` passes cleanly
-- [ ] Self-containment & privacy grep confirms zero leaks of personal info, local paths, or external projects
-- [ ] `git status` is clean and `server/db.json` is unmodified
-- [ ] `.plans/00-roadmap.md` and all task specs marked `done`
+- [x] `pnpm check` (lint, format check, typecheck, unit/integration tests, OpenAPI + Bruno contracts, client/server/Storybook builds) exits `0`
+- [x] `pnpm test:e2e` passes all E2E and `axe-core` WCAG 2.1 AA assertions with zero violations
+- [x] `make docker-verify` passes cleanly
+- [x] Self-containment & privacy grep confirms zero leaks of personal info, local paths, or external projects
+- [x] `git status` is clean and `server/db.json` is unmodified
+- [x] `.plans/00-roadmap.md` and all task specs marked `done`
 
 ## 5. Execution Notes & Hand-off Log
-*(Pending execution.)*
+- Installed exact-pinned root devDependencies `@playwright/test@1.65.2` and `@axe-core/playwright@4.14.1` (0 high/critical CVEs via `pnpm audit:deps`, 141 permissive production packages via `pnpm audit:licenses`) and installed Chromium via `pnpm exec playwright install chromium`.
+- Added `preview.proxy` in `client/vite.config.ts`, `e2e/playwright.config.ts`, hermetic `scripts/run-e2e.mjs` (copies `server/db.json` to OS temp dir, allocates two free loopback ports, always tears down processes and temp dir in `finally`), and 6 Playwright tests in `e2e/tests/todo.spec.ts` covering `F2`/`F7`/`F8`/`B1`/`B2`/`UI1`, full CRUD + `S1` `POST /items/:id/done` + uncheck `PATCH /items/:id` + reload persistence, `UI2`/`UI3` hover & keyboard `:focus-within` + `Escape` focus restoration, WCAG 2.1 AA `axe-core` scans (resting + open Header form), `360x740` responsive reflow, and `/docs/` Swagger UI proxy.
+- Wired `test:e2e` in `package.json`, ignored `playwright-report` and `test-results` in `.gitignore`, and added cached Chromium `e2e-and-a11y` job to `.github/workflows/ci.yml`.
+- Preserved verbatim starter assignment specification in `docs/ASSIGNMENT.md` with all 18 tasks checked (`B1`, `B2`, `F1`-`F9`, `UI1`-`UI3`, `SB1`-`SB3`, `S1`) and replaced root `README.md` with a plain-English reviewer guide.
+- Verified `make check`, `pnpm build`, `pnpm build:storybook`, `make e2e` (`6/6` passed), `make docker-verify`, hygiene/leak scan, and untouched `server/db.json`.
