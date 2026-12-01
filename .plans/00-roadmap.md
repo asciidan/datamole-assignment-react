@@ -14,7 +14,8 @@ Single source of truth for execution sequencing, assignment task coverage, and v
 | 06 | `tasks/06-client-crud-and-listitem-ui.md` | `F2`, `F3`, `F4`, `F5`, `F6`, `F7`, `F8`, `UI2`, `UI3` | Full `App` wiring, `Header`/`ListItem` `Form` toggles, `ListItem` fix + hover/focus actions | `04`, `05` | `done` |
 | 07 | `tasks/07-storybook-stories-and-fixes.md` | `SB1`, `SB2`, `SB3` | `Layout`, `Button`, `ListItem` hover CSF3 stories + fix broken starter stories | `06` | `done` |
 | 08 | `tasks/08-docker-compose-and-ci-pipeline.md` | - | Hardened Dockerfiles, `compose.yaml`, `.dockerignore`, `Makefile`, GitHub Actions CI | `03`, `07` | `done` |
-| 09 | `tasks/09-e2e-a11y-and-final-docs.md` | All | Playwright E2E + `axe-core` a11y suite, `docs/AGENTIC_PROCESS.md`, final `README.md` sync | `08` | `todo` |
+| 08b | `tasks/08b-visual-polish-and-relative-units.md` | `B1`, `B2`, `F1`, `F3`, `F4`, `F9`, `UI1`-`UI3` | Restrained UX polish (auto-focus, symmetric hover actions, card framing, footer counters, done separator, `rem` units) | `08` | `todo` |
+| 09 | `tasks/09-e2e-a11y-and-final-docs.md` | All | Playwright E2E + `axe-core` a11y suite, `docs/AGENTIC_PROCESS.md`, final `README.md` sync | `08b` | `todo` |
 
 ## Assignment Traceability Matrix
 

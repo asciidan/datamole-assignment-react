@@ -17,6 +17,7 @@ Build a crisp, restrained, human-crafted interface using the repository's existi
 
 ## 2. Visual Craft, Anti-AI-Slop Banlist & Layout Requirements
 - **Zero AI-Slop Visuals & Copy**: Never introduce neon/violet/indigo gradients, glowing radial orbs, `backdrop-filter: blur()` glassmorphism, decorative sparkle badges, emojis, em dashes (`U+2014`), or AI-buzzword copy. Use `font-variant-numeric: tabular-nums` on numeric counters (such as `Footer` Todo/Done totals) so digits do not jitter on updates.
+- **Relative Units Over Raw Pixels**: Use relative CSS units (`rem`, `em`, `%`, `vh`) for spacing, padding, gaps, sizing, typography, and border-radii so layouts adapt cleanly to user root font-size preferences and 200% zoom; reserve `px` strictly for 1px/2px hairline borders, focus outline widths, and subtle box-shadow offsets.
 - **Layout (`B2`)**: `Layout` must anchor `Footer` to the bottom even when the list is empty or short (flex column with growing content region or `margin-top: auto` on footer). Keep sensible spacing and scroll behavior when many items exist.
 - **List (`B1`)**: Align non-empty list items consistently from the top with clean vertical rhythm, subtle dividers or hover states, and proper handling of long wrapping labels without pushing action buttons off-screen.
 - **Header (`UI1`, `F3`)**: Align the title left and the add button right (`justify-content: space-between; align-items: center`). When adding a todo, cleanly toggle the add button into `Form` (and return to the button on submit or cancel).
