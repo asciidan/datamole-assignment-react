@@ -13,7 +13,7 @@ Full-stack TypeScript Todo application built for the Datamole React / TypeScript
 ### Prerequisites
 
 - Node.js `26.14.0` (pinned in `.nvmrc` and `engines.node`)
-- `pnpm@10.12.1` (matching `packageManager` in `package.json`)
+- `pnpm@12.25.1` (matching `packageManager` in `package.json`)
 - Optional: Docker / Colima with Compose v2 for containerized runs
 
 ### Local Development
@@ -76,7 +76,7 @@ Active engineering time is tracked continuously per phase and task against the 6
 
 ## Tested Environments
 
-- **Local Development & Containers**: Verified on macOS (Apple Silicon) with Node.js `26.14.0`, `pnpm@10.12.1`, and Colima Docker runtime.
+- **Local Development & Containers**: Verified on macOS (Apple Silicon) with Node.js `26.14.0`, `pnpm@12.25.1`, and Colima Docker runtime.
 - **Continuous Integration**: Verified automatically on Linux (`ubuntu-latest`) via GitHub Actions (`.github/workflows/ci.yml`), running security/license audits, lint/typecheck/tests/contracts/builds, Playwright Chromium E2E + axe-core accessibility checks, and Docker BuildKit verification.
 - Built with standard cross-platform Node.js, Vite, Docker, and pnpm tooling.
 

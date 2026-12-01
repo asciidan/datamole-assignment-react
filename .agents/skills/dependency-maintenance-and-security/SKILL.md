@@ -25,7 +25,7 @@ Protect the workspace against supply-chain attacks, floating-range drift, and un
    - Run `pnpm audit --audit-level=high` locally after dependency changes and in CI on every push/PR.
    - Any `high` or `critical` advisory fails the gate and blocks completion until remediated.
 5. **Lightweight Production License Monitoring**:
-   - Run `pnpm audit:licenses` (`scripts/audit-licenses.mjs`, zero extra npm dependencies, backed by `pnpm licenses list --prod --json`) after any runtime dependency change and inside the `security-audit` CI job.
+   - Run `pnpm audit:licenses` (`scripts/audit-licenses.mjs`, zero extra npm dependencies, backed by `pnpm -r licenses list --prod --json`) after any runtime dependency change and inside the `security-audit` CI job.
    - Allow standard permissive SPDX licenses (`MIT`, `ISC`, `BSD-2-Clause`, `BSD-3-Clause`, `Apache-2.0`, `0BSD`, `CC0-1.0`, `CC-BY-4.0`, `BlueOak-1.0.0`, `Python-2.0`, `Unlicense`) on production runtime dependencies; fail on strong copyleft (`GPL*`, `AGPL*`, `SSPL*`, `BUSL*`) or `UNKNOWN` licenses. Dev/test/build tooling remains unrestricted.
 
 ## 2. Safe Dependency Update Procedure
@@ -38,7 +38,7 @@ When performing routine maintenance or addressing a security advisory:
    - Review release notes and breaking changes before crossing any major version boundary, especially for frozen-API UI primitives (`@radix-ui/*`), React, Vite, Storybook, or ESLint.
 3. **Update With Exact Pins & Blocked Scripts**:
    - Apply targeted updates (`pnpm --filter <pkg> add --save-exact <name>@<version>`) so `.npmrc` `ignore-scripts=true` and `save-exact=true` remain honored.
-   - For vulnerable transitive dependencies that cannot yet be resolved by updating their direct parent, apply a minimal scoped entry under `pnpm.overrides` in root `package.json` with a note in `.plans/decisions.md` or the commit summary, and verify the parent package's tests still pass.
+   - For vulnerable transitive dependencies that cannot yet be resolved by updating their direct parent, apply a minimal scoped entry under `overrides` in `pnpm-workspace.yaml` with a note in `.plans/decisions.md` or the commit summary, and verify the parent package's tests still pass.
    - Never downgrade security thresholds or silently ignore `high`/`critical` findings.
 4. **Inspect Lockfile & Verify Everything**:
    - Review `git diff package.json client/package.json server/package.json` to confirm exact version pins and zero unintended package additions.

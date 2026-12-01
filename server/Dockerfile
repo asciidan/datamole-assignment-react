@@ -3,7 +3,7 @@
 FROM node:26-alpine AS builder
 WORKDIR /workspace
 
-RUN npm install --global --ignore-scripts pnpm@10.12.1
+RUN npm install --global --ignore-scripts pnpm@12.25.1
 
 COPY .npmrc package.json pnpm-lock.yaml pnpm-workspace.yaml ./
 COPY server/package.json ./server/package.json

@@ -14,7 +14,7 @@ Ensure the application builds, tests, validates contracts, and runs reproducibly
 ## 1. Multi-Stage Dockerfiles & Hardening
 1. **BuildKit & Layer Hygiene**:
    - Start every Dockerfile with `# syntax=docker/dockerfile:1.7`.
-   - Pin the current active Node.js LTS base image matching `.nvmrc` (`node:26-alpine` or `node:26-slim`) and align `pnpm@10.12.1` via `corepack enable`.
+   - Pin the current active Node.js LTS base image matching `.nvmrc` (`node:26-alpine` or `node:26-slim`) and install exact `pnpm@12.25.1` (`npm install --global --ignore-scripts pnpm@12.25.1`).
    - Always pass `--frozen-lockfile --ignore-scripts` on `pnpm install` inside Docker builds.
    - Separate `deps` / `builder` stages from minimal `prod` runtime stages.
 2. **Production Runtime Hardening**:

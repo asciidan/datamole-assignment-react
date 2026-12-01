@@ -28,7 +28,7 @@ function isLicenseExpressionAllowed(expression) {
 }
 
 function runLicenseAudit() {
-    const raw = execFileSync("pnpm", ["licenses", "list", "--prod", "--json"], {
+    const raw = execFileSync("pnpm", ["-r", "licenses", "list", "--prod", "--json"], {
         encoding: "utf8",
         stdio: ["ignore", "pipe", "pipe"],
     });
@@ -49,6 +49,11 @@ function runLicenseAudit() {
             const versions = Array.isArray(pkg.versions) ? pkg.versions.join(", ") : "unknown";
             violations.push(`${pkg.name}@${versions} (${licenseExpr})`);
         }
+    }
+
+    if (totalPackages === 0) {
+        console.error("License audit failed: zero production packages were inspected.");
+        process.exit(1);
     }
 
     if (violations.length > 0) {
