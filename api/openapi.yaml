@@ -1,0 +1,318 @@
+openapi: 3.1.0
+info:
+  title: Todo Application API
+  version: 1.0.0
+  description: >-
+    REST API wrapping json-server for managing todo items, including the custom S1
+    completion endpoint (POST /items/{id}/done) that sets isDone to true and records
+    finishedAt as epoch milliseconds.
+servers:
+  - url: http://127.0.0.1:3000
+    description: Local loopback server
+security:
+  - {}
+tags:
+  - name: Health
+    description: Service liveness and readiness checks
+  - name: Items
+    description: Todo item CRUD and completion operations
+paths:
+  /health:
+    get:
+      operationId: getHealth
+      summary: Health check
+      description: Returns service health status for readiness and Docker healthchecks.
+      tags:
+        - Health
+      responses:
+        "200":
+          description: Service is healthy.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/HealthResponse"
+  /items:
+    get:
+      operationId: listTodoItems
+      summary: List todo items
+      description: Returns all todo items stored in the json-server database.
+      tags:
+        - Items
+      responses:
+        "200":
+          description: Array of todo items.
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/TodoItem"
+    post:
+      operationId: createTodoItem
+      summary: Create a todo item
+      description: >-
+        Creates a new todo item with a non-empty trimmed label, defaults isDone to false,
+        and assigns a server-generated createdAt epoch millisecond timestamp.
+      tags:
+        - Items
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CreateTodoRequest"
+      responses:
+        "201":
+          description: Created todo item.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/TodoItem"
+        "400":
+          description: Validation error for malformed payload or empty label.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+  /items/{id}:
+    parameters:
+      - $ref: "#/components/parameters/TodoItemId"
+    get:
+      operationId: getTodoItem
+      summary: Get a single todo item
+      description: Fetches a todo item by its numeric ID.
+      tags:
+        - Items
+      responses:
+        "200":
+          description: Requested todo item.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/TodoItem"
+        "404":
+          description: Todo item not found (json-server returns an empty JSON object).
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/EmptyObject"
+    patch:
+      operationId: updateTodoItem
+      summary: Partially update a todo item
+      description: >-
+        Updates label, isDone, or finishedAt on an existing todo item. Setting isDone to
+        false automatically clears finishedAt to null.
+      tags:
+        - Items
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/UpdateTodoRequest"
+      responses:
+        "200":
+          description: Updated todo item.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/TodoItem"
+        "400":
+          description: Invalid item ID or invalid patch payload.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "404":
+          description: Todo item not found (json-server returns an empty JSON object).
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/EmptyObject"
+    delete:
+      operationId: deleteTodoItem
+      summary: Delete a todo item
+      description: Removes a todo item by ID.
+      tags:
+        - Items
+      responses:
+        "200":
+          description: Todo item deleted.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/EmptyObject"
+        "404":
+          description: Todo item not found (json-server returns an empty JSON object).
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/EmptyObject"
+  /items/{id}/done:
+    parameters:
+      - $ref: "#/components/parameters/TodoItemId"
+    post:
+      operationId: markTodoItemDone
+      summary: Mark a todo item as done (S1)
+      description: >-
+        Custom completion action that sets the canonical isDone field to true and records
+        finishedAt using the current server epoch timestamp in milliseconds.
+      tags:
+        - Items
+      responses:
+        "200":
+          description: Updated todo item marked as done with finishedAt populated.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/TodoItem"
+        "400":
+          description: Invalid non-integer item ID.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "404":
+          description: Todo item with the given ID was not found.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+components:
+  parameters:
+    TodoItemId:
+      name: id
+      in: path
+      required: true
+      description: Positive integer identifier of the todo item.
+      schema:
+        type: integer
+        minimum: 1
+        examples:
+          - 1
+  schemas:
+    HealthResponse:
+      type: object
+      additionalProperties: false
+      required:
+        - status
+      properties:
+        status:
+          type: string
+          enum:
+            - ok
+          examples:
+            - ok
+    TodoItem:
+      type: object
+      additionalProperties: false
+      required:
+        - id
+        - label
+        - isDone
+        - createdAt
+      properties:
+        id:
+          type: integer
+          minimum: 1
+          examples:
+            - 1
+        label:
+          type: string
+          minLength: 1
+          examples:
+            - Buy milk
+        isDone:
+          type: boolean
+          examples:
+            - false
+        createdAt:
+          type: integer
+          format: int64
+          minimum: 0
+          description: Creation time in Unix epoch milliseconds.
+          examples:
+            - 1666874850936
+        finishedAt:
+          type:
+            - integer
+            - "null"
+          format: int64
+          minimum: 0
+          description: Completion time in Unix epoch milliseconds, or null when incomplete.
+          examples:
+            - 1733076000000
+    CreateTodoRequest:
+      type: object
+      required:
+        - label
+      properties:
+        label:
+          type: string
+          minLength: 1
+          description: Non-empty todo item text (trimmed by the server).
+          examples:
+            - Review pull request
+        isDone:
+          type: boolean
+          default: false
+          description: Initial completion status (defaults to false).
+          examples:
+            - false
+    UpdateTodoRequest:
+      type: object
+      minProperties: 1
+      additionalProperties: false
+      properties:
+        label:
+          type: string
+          minLength: 1
+          description: Updated non-empty todo item text (trimmed by the server).
+          examples:
+            - Review pull request and merge
+        isDone:
+          type: boolean
+          description: Updated completion status. Setting false clears finishedAt to null.
+          examples:
+            - false
+        finishedAt:
+          type:
+            - integer
+            - "null"
+          format: int64
+          minimum: 0
+          description: Completion timestamp in epoch milliseconds, or null when cleared.
+          examples:
+            - null
+    ValidationErrorDetail:
+      type: object
+      additionalProperties: false
+      required:
+        - field
+        - message
+      properties:
+        field:
+          type: string
+          examples:
+            - label
+        message:
+          type: string
+          examples:
+            - Label must not be empty
+    ErrorResponse:
+      type: object
+      additionalProperties: false
+      required:
+        - error
+      properties:
+        error:
+          type: string
+          examples:
+            - Validation failed
+        details:
+          type: array
+          items:
+            $ref: "#/components/schemas/ValidationErrorDetail"
+    EmptyObject:
+      type: object
+      additionalProperties: false
