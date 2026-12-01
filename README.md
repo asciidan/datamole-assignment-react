@@ -13,7 +13,7 @@ Full-stack TypeScript Todo application built for the Datamole React / TypeScript
 ### Prerequisites
 
 - Node.js `26.14.0` (pinned in `.nvmrc` and `engines.node`)
-- `pnpm@10.12.1` (managed via `corepack enable`)
+- `pnpm@10.12.1` (matching `packageManager` in `package.json`)
 - Optional: Docker / Colima with Compose v2 for containerized runs
 
 ### Local Development

@@ -64,7 +64,7 @@ Load only the files needed for your current task:
 
 | Trigger / Question | Read This File |
 | :--- | :--- |
-| Assignment tasks, restrictions, and grading criteria | `README.md`, `client/README.md`, `server/README.md` |
+| Assignment tasks, restrictions, and grading criteria | `docs/ASSIGNMENT.md`, `client/README.md`, `server/README.md` |
 | Task sequence, status, and dependencies | `.plans/00-roadmap.md` |
 | Locked architectural decisions (ADRs) | `.plans/decisions.md` |
 | Client component contracts, state, CSS Modules, a11y | `client/AGENTS.md`, `.agents/skills/ui-craft-and-accessibility/SKILL.md` |
