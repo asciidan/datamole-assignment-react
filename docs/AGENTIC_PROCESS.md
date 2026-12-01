@@ -38,9 +38,11 @@ All agent governance lives inside this repository with zero dependency on host-l
 | Task 04: Client Domain (`F7`, `F8`), Zod API & TanStack Query | 20:20 - 20:26 | 6 min | `Task 04 Developer` -> Overseer Audit | `d53b73f`..`5d130ba` | `done` |
 | Task 05: `Button` (`F9`), `B1`/`B2`/`F1`/`UI1` & `Form` Styling | 20:26 - 20:31 | 5 min | `Task 05 Developer` -> Overseer Audit | `0dda90c`..`11fbf2a` | `done` |
 | Task 06: Full CRUD (`F2`-`F8`, `S1`), `ListItem` (`UI2`/`UI3`) & `App` | 20:31 - 20:37 | 6 min | `Task 06 Developer` -> Overseer Audit | `bd36813`..`2eddabb` | `done` |
-| Manual Human Sign-Off #1 + Remediation Loop | 20:38 - 21:05 | 14 min | Browser Verifier + Human + `Sign-Off #1 Remediation Developer` | `87f0632`..`023b2ad` | `done` |
+| Manual Human Sign-Off #1 + Remediation Loop | 20:38 - 21:05 | 14 min | Browser Verifier + Human + `Sign-Off #1 Remediation Developer` | `87f0632`..`9c5d541` | `done` |
+| Task 07: Storybook CSF3 (`SB1`-`SB3`), Story Fixes & `ws` Advisory | 21:12 - 21:20 | 8 min | `Task 07 Developer` -> Overseer Audit + CVE Fix | `8070e8c`..`5660700` | `done` |
+| Task 08: Hardened Dockerfiles, Compose, `Makefile` & Free-Tier CI | 21:20 - 21:27 | 7 min | `Task 08 Developer` -> Overseer Audit | `12443c4`..`a9c6b08` | `done` |
 
-- **Running Total Elapsed**: `96 min` active engineering time (of `360 min` / 6-hour budget; `~264 min` remaining).
+- **Running Total Elapsed**: `111 min` active engineering time (of `360 min` / 6-hour budget; `~249 min` remaining).
 
 ## 4. Live Agent Action, Delegation & Checkpoint Log
 
@@ -102,3 +104,8 @@ All agent governance lives inside this repository with zero dependency on host-l
 - **Human Sign-Off #1 Findings & Remediation**:
   - Human verified all core CRUD, sort, hover, keyboard, and layout checks via native clickable checklist, and flagged verbose internal task/engine wording (`S1`, `json-server`) in the Swagger UI header of `api/openapi.yaml`.
   - Dispatched `Sign-Off #1 Remediation Developer` to polish `api/openapi.yaml` public descriptions (`e0ad97c`), re-verified `pnpm test:contracts` (9/9 Bruno requests, 22/22 assertions) and 21/21 server tests, restarted preview API, and obtained full human sign-off on re-check. Stopped preview servers and cleaned temp DB cleanly.
+
+### Tasks 07 & 08: Storybook CSF3 & Hardened DevOps / CI Track (21:12 - 21:27)
+- **ADR-006 (`8070e8c`)**: Recorded the deliberate architectural decision to retain `server/db.json` over PostgreSQL for strict assignment fidelity and zero-friction local setup.
+- **Task 07 (`Task 07 Developer`, 21:12 - 21:20)**: Migrated all stories to `@storybook/react-vite` and `storybook/actions`, removed unused `@storybook/addon-actions`, fixed broken starter stories (`List.stories.tsx` keys/typing, `ListItem.stories.tsx` `isDone`), tightened `storybook/no-renderer-packages` to `error`, and added `SB1` (`Layout`), `SB2` (`Button` variants), and `SB3` (`ListItem` hover/focus showcase) (`e287fa0`..`91673d9`). Surfaced `GHSA-37g9-w4hg-h9qr` (`ws <8.23.0`) under `@usebruno/cli` without violating scope; Overseer widened the `ws` override in root `package.json` and updated `ADR-005` (`5660700`), bringing `pnpm check && pnpm build && pnpm build:storybook` to 100% green (`0` errors, `0` warnings, 23 Storybook stories built).
+- **Task 08 (`Task 08 Developer`, 21:20 - 21:27)**: Built multi-stage `node:26-alpine` `server/Dockerfile` (`USER node`, built-in Node `fetch` `HEALTHCHECK`, `SEED_DB_PATH` initialization under `read_only: true`), `client/Dockerfile` (`nginxinc/nginx-unprivileged:1.27-alpine`, `USER nginx`, SPA + `/items`/`/health`/`/docs` proxy, security headers), loopback-only `compose.yaml` (`cap_drop: [ALL]`, `no-new-privileges:true`, `read_only: true`), strict `.dockerignore`, `scripts/verify-docker.mjs`, `Makefile`, and free-tier budget-conscious `.github/workflows/ci.yml` (`12443c4`..`a9c6b08`). Verified live on macOS + Colima (`make docker-verify`: 9,877 image entries scanned with 0 leaks, both containers `Healthy`, live HTTP smoke pass, clean teardown) and `make check` exit 0.
