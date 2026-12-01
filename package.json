@@ -17,6 +17,7 @@
         "typecheck": "pnpm -r --if-present typecheck",
         "test": "pnpm -r --if-present test",
         "test:contracts": "pnpm lint:openapi && node scripts/run-bruno-tests.mjs",
+        "test:e2e": "node scripts/run-e2e.mjs",
         "audit:deps": "pnpm audit --audit-level=high",
         "audit:licenses": "node scripts/audit-licenses.mjs",
         "check": "pnpm lint && pnpm lint:openapi && pnpm format:check && pnpm typecheck && pnpm test && pnpm audit:deps && pnpm audit:licenses"
@@ -46,6 +47,8 @@
         }
     },
     "devDependencies": {
+        "@axe-core/playwright": "4.14.1",
+        "@playwright/test": "1.65.2",
         "@redocly/cli": "2.86.0",
         "@usebruno/cli": "4.4.0"
     }

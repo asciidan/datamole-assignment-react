@@ -24,5 +24,7 @@ dist-ssr
 *.sw?
 
 client/storybook-static
+playwright-report
+test-results
 .personal/
 
