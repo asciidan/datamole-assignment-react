@@ -6,7 +6,7 @@ Single source of truth for execution sequencing, assignment task coverage, and v
 
 | # | File | Assignment IDs | Scope | Depends On | Status |
 | :- | :--- | :--- | :--- | :--- | :--- |
-| 01 | `tasks/01-tooling-and-lint-baseline.md` | - | Root scripts, ESLint 9 flat config, Vitest setup | none | `todo` |
+| 01 | `tasks/01-tooling-and-lint-baseline.md` | - | Root scripts, ESLint 9 flat config, Vitest setup | none | `done` |
 | 02 | `tasks/02-server-ts-s1-and-openapi.md` | `S1` | TS `json-server`, Zod, `POST /items/:id/done`, `/health`, OpenAPI 3.1 + `/docs` | `01` | `todo` |
 | 03 | `tasks/03-bruno-collection-and-api-tests.md` | `S1` | Bruno collection (`api/bruno/`), `@usebruno/cli` runner, Vitest + Supertest suite | `02` | `todo` |
 | 04 | `tasks/04-client-api-and-domain-layer.md` | `F2`, `F7`, `F8` | Pure domain schemas/sorting/counting, Zod API client, TanStack Query hooks | `02` | `todo` |
