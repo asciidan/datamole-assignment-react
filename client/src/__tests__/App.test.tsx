@@ -119,6 +119,13 @@ describe("App", () => {
         });
 
         await user.click(screen.getByRole("button", { name: "Delete Renamed task" }));
+        expect(deleteSpy).not.toHaveBeenCalled();
+        await user.click(screen.getByRole("button", { name: "Cancel delete Renamed task" }));
+        expect(deleteSpy).not.toHaveBeenCalled();
+        expect(screen.getByRole("checkbox", { name: "Renamed task" })).toBeInTheDocument();
+
+        await user.click(screen.getByRole("button", { name: "Delete Renamed task" }));
+        await user.click(screen.getByRole("button", { name: "Confirm delete Renamed task" }));
         expect(deleteSpy).toHaveBeenCalledWith(2);
         await waitFor(() => {
             expect(screen.queryByRole("checkbox", { name: "Renamed task" })).not.toBeInTheDocument();
@@ -164,6 +171,7 @@ describe("App", () => {
 
         await screen.findByRole("checkbox", { name: "Existing" });
         await user.click(screen.getByRole("button", { name: "Delete Existing" }));
+        await user.click(screen.getByRole("button", { name: "Confirm delete Existing" }));
 
         const alert = await screen.findByRole("alert");
         expect(alert).toHaveTextContent("Failed to delete item");

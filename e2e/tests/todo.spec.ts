@@ -115,6 +115,19 @@ test.describe("Todo application end-to-end and accessibility verification", () =
 
         await reopenedRow.hover();
         await reopenedRow.getByRole("button", { name: "Delete E2E edited task" }).click();
+        await expect(page.getByText('Delete "E2E edited task"?')).toBeVisible();
+        await expect(page.getByRole("button", { name: "Cancel delete E2E edited task" })).toBeFocused();
+
+        await page.keyboard.press("Escape");
+        await expect(page.getByText('Delete "E2E edited task"?')).toHaveCount(0);
+        await expect(reopenedRow.getByRole("button", { name: "Delete E2E edited task" })).toBeFocused();
+        await expect(page.locator("[data-done] label")).toHaveCount(SEEDED_LABELS_IN_ORDER.length + 1);
+
+        await reopenedRow.getByRole("button", { name: "Delete E2E edited task" }).click();
+        await expect(page.getByRole("button", { name: "Cancel delete E2E edited task" })).toBeFocused();
+        await page.keyboard.press("Tab");
+        await expect(page.getByRole("button", { name: "Confirm delete E2E edited task" })).toBeFocused();
+        await page.keyboard.press("Enter");
 
         await expect(page.locator("[data-done] label")).toHaveCount(SEEDED_LABELS_IN_ORDER.length);
         await expect(page.locator("footer")).toContainText("Todo: 3");
@@ -188,6 +201,15 @@ test.describe("Todo application end-to-end and accessibility verification", () =
 
         const formOpenResults = await new AxeBuilder({ page }).withTags(WCAG_AA_TAGS).analyze();
         expect(formOpenResults.violations).toEqual([]);
+
+        await page.keyboard.press("Escape");
+        const firstItem = page.locator("[data-done]").first();
+        await firstItem.hover();
+        await firstItem.getByRole("button", { name: "Delete Tellus Risus" }).click();
+        await expect(page.getByText('Delete "Tellus Risus"?')).toBeVisible();
+
+        const deleteConfirmResults = await new AxeBuilder({ page }).withTags(WCAG_AA_TAGS).analyze();
+        expect(deleteConfirmResults.violations).toEqual([]);
     });
 
     test("reflows cleanly at 360x740 without horizontal overflow", async ({ page }) => {

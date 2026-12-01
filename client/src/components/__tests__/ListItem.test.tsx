@@ -106,7 +106,7 @@ describe("ListItem", () => {
         expect(screen.getByRole("button", { name: "Edit Read docs" })).toHaveFocus();
     });
 
-    it("calls onItemDelete only when clicking the delete button", async () => {
+    it("opens inline delete confirmation, cancels via button or Escape, and restores focus", async () => {
         const user = userEvent.setup();
         const handleLabelEdit = vi.fn();
         const handleDelete = vi.fn();
@@ -123,7 +123,55 @@ describe("ListItem", () => {
 
         await user.click(screen.getByRole("button", { name: "Delete Clean desk" }));
 
+        expect(handleDelete).not.toHaveBeenCalled();
+        expect(screen.getByText('Delete "Clean desk"?')).toBeInTheDocument();
+
+        const cancelButton = screen.getByRole("button", { name: "Cancel delete Clean desk" });
+        expect(cancelButton).toHaveFocus();
+
+        await user.click(cancelButton);
+        expect(handleDelete).not.toHaveBeenCalled();
+        expect(screen.queryByText('Delete "Clean desk"?')).not.toBeInTheDocument();
+        expect(screen.getByRole("button", { name: "Delete Clean desk" })).toHaveFocus();
+
+        await user.click(screen.getByRole("button", { name: "Delete Clean desk" }));
+        expect(screen.getByRole("button", { name: "Cancel delete Clean desk" })).toHaveFocus();
+        await user.keyboard("{Escape}");
+
+        expect(handleDelete).not.toHaveBeenCalled();
+        expect(screen.queryByText('Delete "Clean desk"?')).not.toBeInTheDocument();
+        expect(screen.getByRole("button", { name: "Delete Clean desk" })).toHaveFocus();
+        expect(handleLabelEdit).not.toHaveBeenCalled();
+    });
+
+    it("calls onItemDelete only after confirming inline delete via click or keyboard Tab then Enter", async () => {
+        const user = userEvent.setup();
+        const handleLabelEdit = vi.fn();
+        const handleDelete = vi.fn();
+
+        render(
+            <ListItem
+                label="Clean desk"
+                isDone={false}
+                onItemLabelEdit={handleLabelEdit}
+                onItemDoneToggle={vi.fn()}
+                onItemDelete={handleDelete}
+            />
+        );
+
+        await user.click(screen.getByRole("button", { name: "Delete Clean desk" }));
+        expect(handleDelete).not.toHaveBeenCalled();
+
+        await user.click(screen.getByRole("button", { name: "Confirm delete Clean desk" }));
         expect(handleDelete).toHaveBeenCalledTimes(1);
+
+        await user.click(screen.getByRole("button", { name: "Delete Clean desk" }));
+        expect(screen.getByRole("button", { name: "Cancel delete Clean desk" })).toHaveFocus();
+        await user.tab();
+        expect(screen.getByRole("button", { name: "Confirm delete Clean desk" })).toHaveFocus();
+        await user.keyboard("{Enter}");
+
+        expect(handleDelete).toHaveBeenCalledTimes(2);
         expect(handleLabelEdit).not.toHaveBeenCalled();
     });
 });
