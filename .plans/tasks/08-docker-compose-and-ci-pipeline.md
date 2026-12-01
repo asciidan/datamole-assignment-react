@@ -1,0 +1,37 @@
+---
+id: task-08
+title: Hardened Dockerfiles, Compose Stack, Makefile, and GitHub Actions CI
+status: todo
+service: devops
+depends_on: [task-03, task-07]
+assignment_ids: []
+skills:
+  - .agents/skills/devops-and-pipeline-management/SKILL.md
+---
+
+# Task 08: Hardened Dockerfiles, Compose Stack, Makefile, and GitHub Actions CI
+
+## 1. Context & Goal
+Containerize both `server` and `client` with hardened multi-stage production Dockerfiles, root `compose.yaml` (loopback-only ports, non-root, `cap_drop: [ALL]`, healthchecks), strict `.dockerignore`, canonical `Makefile`, and a comprehensive GitHub Actions CI workflow (`.github/workflows/ci.yml`).
+
+## 2. Target Files & Boundaries
+- Create / Modify: `.dockerignore`, `server/Dockerfile`, `client/Dockerfile`, `client/nginx.conf`, `compose.yaml`, `Makefile`, `.github/workflows/ci.yml`.
+- Do NOT leak `.personal/`, `.agents/`, `.plans/`, `AGENTS.md`, or `CLAUDE.md` into Docker images.
+
+## 3. Implementation Steps
+1. Create strict root `.dockerignore` excluding git metadata, `.personal/`, `.agents/`, `.plans/`, `AGENTS.md`, `CLAUDE.md`, build outputs, and node_modules.
+2. Create `server/Dockerfile` (multi-stage Node LTS + pnpm build -> pruned non-root `USER node` runtime with built-in Node `fetch` `HEALTHCHECK` against `127.0.0.1:3000/health`).
+3. Create `client/Dockerfile` + `client/nginx.conf` (multi-stage Vite build -> `nginxinc/nginx-unprivileged` on port `8080` proxying `/items`, `/health`, and `/docs` to `server:3000` with SPA fallback and security headers).
+4. Create root `compose.yaml` (`127.0.0.1:8080:8080` client, `127.0.0.1:3000:3000` server, `cap_drop: [ALL]`, `no-new-privileges:true`, `read_only: true` + `tmpfs`, healthy dependency ordering).
+5. Create `Makefile` (`help`, `check`, `test`, `contracts`, `e2e`, `up`, `down`, `docker-verify`) and `.github/workflows/ci.yml` with parallel verification jobs.
+6. Verify Docker production builds, image leak inspection (zero agent/personal files inside layers), live `compose` healthcheck + API/UI smoke test, and clean teardown.
+
+## 4. Mandatory Verification Gates
+- [ ] `docker compose build` succeeds cleanly for both `server` and `client`
+- [ ] Image layer leak audit confirms zero `.agents/`, `.plans/`, `.personal/`, `AGENTS.md`, or `CLAUDE.md` files inside final images
+- [ ] `docker compose up -d` brings both services `healthy` on `127.0.0.1` and serves both client UI and `/health` + `/items`
+- [ ] `docker compose down --remove-orphans` tears down cleanly
+- [ ] `.plans/00-roadmap.md` and this task spec updated
+
+## 5. Execution Notes & Hand-off Log
+*(Pending execution.)*

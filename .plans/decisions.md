@@ -1,0 +1,27 @@
+# Architecture Decision Records (ADRs)
+
+Append-only record of key architectural and specification decisions for this assignment.
+
+## ADR-001: Keep `isDone` as the Canonical Completion Field in `S1`
+- **Status**: Accepted
+- **Context**: `server/db.json` and the frozen starter `ListItem` component (`isDone: boolean`) use `isDone` for completion state, whereas `README.md` task `S1` says *"sets the `done` field to `true` and the `finishedAt` field to current time"*.
+- **Decision**: Keep `isDone` as the single canonical boolean field on `TodoItem`. Calling `S1` sets `isDone: true` and `finishedAt: Date.now()`. Unchecking an item (`F5`) sends `PATCH /items/:id` with `{ isDone: false, finishedAt: null }` so completion timestamps stay consistent.
+- **Consequences**: Prevents dual-field drift (`done` vs `isDone`) in `db.json` and preserves 100% compatibility with starter seed data and frozen `ListItem` props. Documented clearly in `api/openapi.yaml` and submission notes.
+
+## ADR-002: Wrap `json-server` in Strict TypeScript Rather Than Replacing It
+- **Status**: Accepted
+- **Context**: `server/README.md` defines `json-server` and `db.json` with `/items` as the backend foundation, and the assignment has a ~6-hour target budget with a strict instruction not to deviate unnecessarily from the assignment.
+- **Decision**: Retain `json-server` and `db.json` as the persistence and REST CRUD engine, while refactoring `server/` into strict TypeScript (`src/types.ts`, `src/schemas.ts`, `src/app.ts`, `src/index.ts`) with Zod boundary validation, an injectable `createServer()` factory for hermetic tests, and a `/health` endpoint.
+- **Consequences**: Zero unnecessary framework churn (no unrequested NestJS/PostgreSQL rewrite), full end-to-end TypeScript safety, deterministic integration testing without mutating `server/db.json`, and clean Dockerization.
+
+## ADR-003: Use `POST /items/:id/done` for the Custom `S1` Completion Action
+- **Status**: Accepted
+- **Context**: Task `S1` asks for a custom endpoint to mark a single todo item as done and set `finishedAt` to the current timestamp, leaving HTTP method and path design to the author.
+- **Decision**: Implement `POST /items/:id/done` following custom state-transition action semantics (Google AIP-136), since the request carries no patch payload and performs a server-computed side effect (`finishedAt: Date.now()`). Returns `200 OK` with the updated `TodoItem`, `400 Bad Request` on non-integer IDs, and `404 Not Found` when the item does not exist.
+- **Consequences**: Clear separation between generic partial updates (`PATCH /items/:id`) and the server-timestamped completion action (`POST /items/:id/done`), explicitly documented in `api/openapi.yaml` and verified by Bruno CLI tests.
+
+## ADR-004: Client Architecture with TanStack Query, Zod, and CSS Modules
+- **Status**: Accepted
+- **Context**: The client must preserve all starter component prop APIs, avoid UI component libraries and Tailwind CSS, and cleanly separate data fetching/state from pure presentational components (`client/README.md`).
+- **Decision**: Layer `client/src/` into pure `domain/` (types, Zod schemas, `F7` sorting, `F8` counting), `api/` (typed `fetch` client with Zod boundary parsing), `hooks/` (TanStack Query queries/mutations with cache invalidation and clean loading/error states), and `components/` (pure CSS Modules UI components + `F9` `Button`). Preserve the repository `.prettierrc` (`tabWidth: 4`, `semi: true`, `printWidth: 120`) to keep diffs minimal and consistent with starter files.
+- **Consequences**: Fast, testable domain logic decoupled from React, resilient server-state management with automatic cache synchronization, and strict adherence to all UI restrictions.
