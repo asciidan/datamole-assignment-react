@@ -8,7 +8,7 @@ Single source of truth for execution sequencing, assignment task coverage, and v
 | :- | :--- | :--- | :--- | :--- | :--- |
 | 01 | `tasks/01-tooling-and-lint-baseline.md` | - | Root scripts, ESLint 9 flat config, Vitest setup | none | `done` |
 | 02 | `tasks/02-server-ts-s1-and-openapi.md` | `S1` | TS `json-server`, Zod, `POST /items/:id/done`, `/health`, OpenAPI 3.1 + `/docs` | `01` | `done` |
-| 03 | `tasks/03-bruno-collection-and-api-tests.md` | `S1` | Bruno collection (`api/bruno/`), `@usebruno/cli` runner, Vitest + Supertest suite | `02` | `todo` |
+| 03 | `tasks/03-bruno-collection-and-api-tests.md` | `S1` | Bruno collection (`api/bruno/`), `@usebruno/cli` runner, Vitest + Supertest suite | `02` | `done` |
 | 04 | `tasks/04-client-api-and-domain-layer.md` | `F2`, `F7`, `F8` | Pure domain schemas/sorting/counting, Zod API client, TanStack Query hooks | `02` | `todo` |
 | 05 | `tasks/05-client-button-and-layout-fixes.md` | `B1`, `B2`, `F1`, `F9`, `UI1` | `Button` component, `Layout`/`List`/`Footer` bugfixes, `Header` alignment | `01` | `todo` |
 | 06 | `tasks/06-client-crud-and-listitem-ui.md` | `F2`, `F3`, `F4`, `F5`, `F6`, `F7`, `F8`, `UI2`, `UI3` | Full `App` wiring, `Header`/`ListItem` `Form` toggles, `ListItem` fix + hover/focus actions | `04`, `05` | `todo` |
