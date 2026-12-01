@@ -1,8 +1,65 @@
 .item {
+    box-sizing: border-box;
     display: flex;
     align-items: center;
+    gap: 12px;
+
+    min-height: 40px;
+    padding: 6px 8px;
+    border-radius: 6px;
+}
+
+.item:hover {
+    background-color: var(--olive-2);
 }
 
 .label {
-    margin-left: 15px;
+    flex: 1 1 auto;
+    min-width: 0;
+    overflow-wrap: anywhere;
+
+    font-size: 0.9375rem;
+    line-height: 1.4;
+    color: var(--olive-12);
+
+    cursor: pointer;
+}
+
+.labelDone {
+    color: var(--olive-11);
+    text-decoration: line-through;
+}
+
+.actions {
+    margin-left: auto;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    flex-shrink: 0;
+
+    opacity: 0;
+    pointer-events: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .item {
+        transition: background-color 140ms ease;
+    }
+
+    .actions {
+        transition: opacity 140ms ease;
+    }
+}
+
+.item:hover .actions,
+.item:focus-within .actions {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+@media (hover: none) {
+    .actions {
+        opacity: 1;
+        pointer-events: auto;
+    }
 }
