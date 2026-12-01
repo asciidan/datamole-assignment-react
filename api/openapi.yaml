@@ -2,10 +2,7 @@ openapi: 3.1.0
 info:
   title: Todo Application API
   version: 1.0.0
-  description: >-
-    REST API wrapping json-server for managing todo items, including the custom S1
-    completion endpoint (POST /items/{id}/done) that sets isDone to true and records
-    finishedAt as epoch milliseconds.
+  description: REST API for managing todo items.
 servers:
   - url: http://127.0.0.1:3000
     description: Local loopback server
@@ -21,7 +18,7 @@ paths:
     get:
       operationId: getHealth
       summary: Health check
-      description: Returns service health status for readiness and Docker healthchecks.
+      description: Returns the current service health status.
       tags:
         - Health
       responses:
@@ -35,7 +32,7 @@ paths:
     get:
       operationId: listTodoItems
       summary: List todo items
-      description: Returns all todo items stored in the json-server database.
+      description: Returns all todo items.
       tags:
         - Items
       responses:
@@ -91,7 +88,7 @@ paths:
               schema:
                 $ref: "#/components/schemas/TodoItem"
         "404":
-          description: Todo item not found (json-server returns an empty JSON object).
+          description: Todo item not found.
           content:
             application/json:
               schema:
@@ -124,7 +121,7 @@ paths:
               schema:
                 $ref: "#/components/schemas/ErrorResponse"
         "404":
-          description: Todo item not found (json-server returns an empty JSON object).
+          description: Todo item not found.
           content:
             application/json:
               schema:
@@ -143,7 +140,7 @@ paths:
               schema:
                 $ref: "#/components/schemas/EmptyObject"
         "404":
-          description: Todo item not found (json-server returns an empty JSON object).
+          description: Todo item not found.
           content:
             application/json:
               schema:
@@ -153,10 +150,10 @@ paths:
       - $ref: "#/components/parameters/TodoItemId"
     post:
       operationId: markTodoItemDone
-      summary: Mark a todo item as done (S1)
+      summary: Mark a todo item as done
       description: >-
-        Custom completion action that sets the canonical isDone field to true and records
-        finishedAt using the current server epoch timestamp in milliseconds.
+        Marks a todo item as completed by setting isDone to true and recording
+        finishedAt as the current Unix epoch timestamp in milliseconds.
       tags:
         - Items
       responses:
