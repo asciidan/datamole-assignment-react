@@ -10,8 +10,13 @@ export const Footer = (props: FooterProps) => {
 
     return (
         <footer className={styles.footer}>
-            <span className={`${styles.counter} ${styles.counterTodo}`}>Todo: {todoItems}</span>
-            <span className={`${styles.counter} ${styles.counterDone}`}>Done: {doneItems}</span>
+            <span className={styles.counter}>
+                Todo: <span className={styles.value}>{todoItems}</span>
+            </span>
+            <span className={styles.divider} aria-hidden="true" />
+            <span className={styles.counter}>
+                Done: <span className={styles.value}>{doneItems}</span>
+            </span>
         </footer>
     );
 };

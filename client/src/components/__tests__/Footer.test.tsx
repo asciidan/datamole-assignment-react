@@ -7,21 +7,24 @@ describe("Footer", () => {
     it("defaults both Todo and Done counters to 0 when props are omitted", () => {
         render(<Footer />);
 
-        expect(screen.getByText("Todo: 0")).toBeInTheDocument();
-        expect(screen.getByText("Done: 0")).toBeInTheDocument();
+        const footer = screen.getByRole("contentinfo");
+        expect(footer).toHaveTextContent("Todo: 0");
+        expect(footer).toHaveTextContent("Done: 0");
     });
 
     it("renders distinct todoItems and doneItems values", () => {
         render(<Footer todoItems={3} doneItems={7} />);
 
-        expect(screen.getByText("Todo: 3")).toBeInTheDocument();
-        expect(screen.getByText("Done: 7")).toBeInTheDocument();
+        const footer = screen.getByRole("contentinfo");
+        expect(footer).toHaveTextContent("Todo: 3");
+        expect(footer).toHaveTextContent("Done: 7");
     });
 
     it("defaults an omitted single counter to 0 while rendering the provided one", () => {
         render(<Footer doneItems={4} />);
 
-        expect(screen.getByText("Todo: 0")).toBeInTheDocument();
-        expect(screen.getByText("Done: 4")).toBeInTheDocument();
+        const footer = screen.getByRole("contentinfo");
+        expect(footer).toHaveTextContent("Todo: 0");
+        expect(footer).toHaveTextContent("Done: 4");
     });
 });

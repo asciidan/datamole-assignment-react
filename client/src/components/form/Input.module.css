@@ -31,8 +31,9 @@
     border-color: var(--olive-10);
 }
 
+.input:focus,
 .input:focus-visible {
-    outline: 2px solid var(--grass-11);
-    outline-offset: 1px;
-    border-color: var(--grass-11);
+    border-color: var(--grass-10);
+    box-shadow: 0 0 0 1px var(--grass-10);
+    outline: 2px solid transparent;
 }

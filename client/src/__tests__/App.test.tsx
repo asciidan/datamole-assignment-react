@@ -49,8 +49,9 @@ describe("App", () => {
         expect(checkboxes[1]).toHaveAccessibleName("Older todo");
         expect(checkboxes[2]).toHaveAccessibleName("Old done");
 
-        expect(screen.getByText("Todo: 2")).toBeInTheDocument();
-        expect(screen.getByText("Done: 1")).toBeInTheDocument();
+        const footer = screen.getByRole("contentinfo");
+        expect(footer).toHaveTextContent("Todo: 2");
+        expect(footer).toHaveTextContent("Done: 1");
     });
 
     it("supports full CRUD lifecycle: add (F3), edit (F4), mark done (F5/S1), uncheck (F5), and delete (F6)", async () => {
@@ -82,8 +83,9 @@ describe("App", () => {
         renderApp();
 
         await screen.findByRole("checkbox", { name: "Initial task" });
-        expect(screen.getByText("Todo: 1")).toBeInTheDocument();
-        expect(screen.getByText("Done: 0")).toBeInTheDocument();
+        const footer = screen.getByRole("contentinfo");
+        expect(footer).toHaveTextContent("Todo: 1");
+        expect(footer).toHaveTextContent("Done: 0");
 
         await user.click(screen.getByRole("button", { name: "Add todo item" }));
         await user.type(screen.getByRole("textbox", { name: "Todo item label" }), "Second task");
@@ -91,7 +93,7 @@ describe("App", () => {
 
         expect(createSpy).toHaveBeenCalledWith({ label: "Second task" });
         await screen.findByRole("checkbox", { name: "Second task" });
-        expect(screen.getByText("Todo: 2")).toBeInTheDocument();
+        expect(footer).toHaveTextContent("Todo: 2");
 
         await user.click(screen.getByRole("button", { name: "Edit Second task" }));
         const editInput = screen.getByRole("textbox", { name: "Todo item label" });
@@ -105,22 +107,22 @@ describe("App", () => {
         await user.click(screen.getByRole("checkbox", { name: "Renamed task" }));
         expect(markDoneSpy).toHaveBeenCalledWith(2);
         await waitFor(() => {
-            expect(screen.getByText("Todo: 1")).toBeInTheDocument();
-            expect(screen.getByText("Done: 1")).toBeInTheDocument();
+            expect(footer).toHaveTextContent("Todo: 1");
+            expect(footer).toHaveTextContent("Done: 1");
         });
 
         await user.click(screen.getByRole("checkbox", { name: "Renamed task" }));
         expect(markUndoneSpy).toHaveBeenCalledWith(2);
         await waitFor(() => {
-            expect(screen.getByText("Todo: 2")).toBeInTheDocument();
-            expect(screen.getByText("Done: 0")).toBeInTheDocument();
+            expect(footer).toHaveTextContent("Todo: 2");
+            expect(footer).toHaveTextContent("Done: 0");
         });
 
         await user.click(screen.getByRole("button", { name: "Delete Renamed task" }));
         expect(deleteSpy).toHaveBeenCalledWith(2);
         await waitFor(() => {
             expect(screen.queryByRole("checkbox", { name: "Renamed task" })).not.toBeInTheDocument();
-            expect(screen.getByText("Todo: 1")).toBeInTheDocument();
+            expect(footer).toHaveTextContent("Todo: 1");
         });
     });
 
@@ -130,8 +132,9 @@ describe("App", () => {
         renderApp();
 
         expect(await screen.findByText(/No todo items yet/i)).toBeInTheDocument();
-        expect(screen.getByText("Todo: 0")).toBeInTheDocument();
-        expect(screen.getByText("Done: 0")).toBeInTheDocument();
+        const footer = screen.getByRole("contentinfo");
+        expect(footer).toHaveTextContent("Todo: 0");
+        expect(footer).toHaveTextContent("Done: 0");
     });
 
     it("renders accessible error state and recovers on retry", async () => {
