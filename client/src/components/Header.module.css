@@ -1,17 +1,21 @@
 .header {
+    box-sizing: border-box;
     display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-shrink: 0;
+
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--olive-6);
 }
 
-.button {
-    all: unset;
+.title {
+    margin: 0;
+    min-width: 0;
 
-    width: 25px;
-    height: 25px;
-
-    background-color: var(--grass-9);
-    border: 1px solid;
-    border-color: var(--olive-9);
-    border-radius: 50%;
-
-    color: #fff;
+    font-size: 1.375rem;
+    font-weight: 600;
+    line-height: 1.3;
+    color: var(--olive-12);
 }

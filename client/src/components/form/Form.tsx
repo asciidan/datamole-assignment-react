@@ -1,7 +1,8 @@
 import { CheckIcon, Cross1Icon } from "@radix-ui/react-icons";
 import React, { useState } from "react";
-import styles from "./Form.module.css";
 
+import { Button } from "../Button";
+import styles from "./Form.module.css";
 import { Input } from "./Input";
 
 type FormProps = {
@@ -15,24 +16,39 @@ export const Form = (props: FormProps) => {
 
     const [inputValue, setInputValue] = useState(initialValue);
 
+    const handleSubmit = (event: React.FormEvent<HTMLFormElement>) => {
+        event.preventDefault();
+        const trimmedValue = inputValue.trim();
+        if (trimmedValue.length === 0) {
+            return;
+        }
+        onSubmit(trimmedValue);
+    };
+
+    const handleReset = (event: React.FormEvent<HTMLFormElement>) => {
+        event.preventDefault();
+        setInputValue(initialValue);
+        onCancel();
+    };
+
+    const handleKeyDown = (event: React.KeyboardEvent<HTMLFormElement>) => {
+        if (event.key !== "Escape") {
+            return;
+        }
+        event.preventDefault();
+        setInputValue(initialValue);
+        onCancel();
+    };
+
     return (
-        <form
-            className={styles.form}
-            onSubmit={(e) => {
-                e.preventDefault();
-                onSubmit(inputValue);
-            }}
-            onReset={() => {
-                onCancel();
-            }}
-        >
-            <Input value={inputValue} onValueChange={(value) => setInputValue(value)} />
-            <button type={"submit"}>
-                <CheckIcon />
-            </button>
-            <button type={"reset"}>
-                <Cross1Icon />
-            </button>
+        <form className={styles.form} onSubmit={handleSubmit} onReset={handleReset} onKeyDown={handleKeyDown}>
+            <Input value={inputValue} onValueChange={setInputValue} />
+            <Button type="submit" variant="primary" size="sm" aria-label="Save">
+                <CheckIcon aria-hidden="true" />
+            </Button>
+            <Button type="reset" variant="secondary" size="sm" aria-label="Cancel">
+                <Cross1Icon aria-hidden="true" />
+            </Button>
         </form>
     );
 };

@@ -10,11 +10,12 @@ export const Input = (props: InputProps) => {
 
     return (
         <input
+            type="text"
             className={styles.input}
+            aria-label="Todo item label"
             value={value}
             onChange={(e) => {
-                const value = e.currentTarget.value;
-                onValueChange(value);
+                onValueChange(e.currentTarget.value);
             }}
         />
     );
