@@ -38,8 +38,9 @@ All agent governance lives inside this repository with zero dependency on host-l
 | Task 04: Client Domain (`F7`, `F8`), Zod API & TanStack Query | 20:20 - 20:26 | 6 min | `Task 04 Developer` -> Overseer Audit | `d53b73f`..`5d130ba` | `done` |
 | Task 05: `Button` (`F9`), `B1`/`B2`/`F1`/`UI1` & `Form` Styling | 20:26 - 20:31 | 5 min | `Task 05 Developer` -> Overseer Audit | `0dda90c`..`11fbf2a` | `done` |
 | Task 06: Full CRUD (`F2`-`F8`, `S1`), `ListItem` (`UI2`/`UI3`) & `App` | 20:31 - 20:37 | 6 min | `Task 06 Developer` -> Overseer Audit | `bd36813`..`2eddabb` | `done` |
+| Manual Human Sign-Off #1 + Remediation Loop | 20:38 - 21:05 | 14 min | Browser Verifier + Human + `Sign-Off #1 Remediation Developer` | `87f0632`..`023b2ad` | `done` |
 
-- **Running Total Elapsed**: `82 min` active engineering time (of `360 min` / 6-hour budget; `~278 min` remaining).
+- **Running Total Elapsed**: `96 min` active engineering time (of `360 min` / 6-hour budget; `~264 min` remaining).
 
 ## 4. Live Agent Action, Delegation & Checkpoint Log
 
@@ -94,3 +95,10 @@ All agent governance lives inside this repository with zero dependency on host-l
 - **Task 04 (`Task 04 Developer`, 20:20 - 20:26)**: Added exact-pinned `@tanstack/react-query@5.108.4` and `zod@4.6.7`, Vite dev proxy (`/items`, `/health`, `/docs`), pure `client/src/domain/` (`sortTodos` `F7`, `countTodos` `F8`, Zod schemas), `client/src/api/todoApi.ts` (`POST /items/:id/done` `S1`, zero silent fallbacks), `client/src/hooks/useTodos.ts`, and `QueryClientProvider` in `main.tsx` (`d53b73f`..`5d130ba`). Overseer verified `25/25` unit tests, zero domain framework leaks, `0` high/critical CVEs, and `141` permissive prod packages.
 - **Task 05 (`Task 05 Developer`, 20:26 - 20:31)**: Built reusable `Button` (`F9`) with CSS Modules and Radix tokens (`grass`/`olive`/`red`), fixed `List` alignment (`B1`), anchored `Footer` to bottom of `Layout` (`B2`), fixed `Footer` `doneItems` typo and `0` defaults with `tabular-nums` (`F1`), aligned `Header` button right (`UI1`), and replaced raw `<button>` tags in `Header` and `Form` with `Button` plus `Escape` cancel (`0dda90c`..`11fbf2a`). Overseer verified `42/42` tests and zero starter prop API changes.
 - **Task 06 (`Task 06 Developer`, 20:31 - 20:37)**: Added `Header` `F3` form toggle with focus restoration (`bd36813`), fixed swapped `ListItem` edit/delete handlers with `useId()` checkbox-label association, inline `Form` edit (`F4`), right-aligned hover + `:focus-within` actions (`UI2`, `UI3`) (`506c9a5`), and wired `App.tsx` end-to-end with `F2`, `F7`, `F8`, `S1`, loading/empty/retry/mutation-error states (`a654e90`, `2eddabb`). Overseer independently verified `77/77` workspace tests (`56` client + `21` server), `pnpm format:check` 100% green, zero raw `<button>` tags outside `Button.tsx`, and zero starter prop API mutations.
+
+### Manual Human Sign-Off #1 & Remediation Loop (20:38 - 21:05)
+- **Live Preview & Browser Verification**: Booted local API against an isolated temp DB copy (`/tmp/todo-preview-db.json`) and Vite dev server (`http://localhost:5173/`); ran browser verification across initial render, hover states, CRUD + reload persistence, and `/docs/` Swagger UI with 0 console/page errors.
+- **Process Upgrade**: Added repo-local skill `.agents/skills/manual-human-signoff/SKILL.md` (`87f0632`) and upgraded `CLAUDE.md` to cross-platform `@AGENTS.md` import syntax (`023b2ad`).
+- **Human Sign-Off #1 Findings & Remediation**:
+  - Human verified all core CRUD, sort, hover, keyboard, and layout checks via native clickable checklist, and flagged verbose internal task/engine wording (`S1`, `json-server`) in the Swagger UI header of `api/openapi.yaml`.
+  - Dispatched `Sign-Off #1 Remediation Developer` to polish `api/openapi.yaml` public descriptions (`e0ad97c`), re-verified `pnpm test:contracts` (9/9 Bruno requests, 22/22 assertions) and 21/21 server tests, restarted preview API, and obtained full human sign-off on re-check. Stopped preview servers and cleaned temp DB cleanly.
