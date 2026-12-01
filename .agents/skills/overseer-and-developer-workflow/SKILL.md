@@ -35,6 +35,7 @@ Before closing any task, verify all items:
 - [ ] Starter component prop APIs remain completely unmodified.
 - [ ] Contract docs (`api/openapi.yaml`, `api/bruno/`) match server behavior if any endpoint changed.
 - [ ] `.plans/00-roadmap.md` and the task spec status are synchronized with zero stale status entries.
+- [ ] `docs/AGENTIC_PROCESS.md` is updated continuously with the task's actual time window, elapsed duration, running total, subagent delegation, commits, and audit findings.
 - [ ] No untracked temporary files or `.personal/` files are staged (`git status`).
 
 ## 3. Git Branching, PR/MR Policy & Atomic Commits

@@ -30,11 +30,7 @@ Add end-to-end Playwright + `@axe-core/playwright` verification covering every u
    - `F6` delete todo item -> updated Footer counts
    - `UI3` action buttons hidden at rest and revealed on hover and keyboard focus
    - `@axe-core/playwright` WCAG 2.1 AA scan with zero violations
-3. Author `docs/AGENTIC_PROCESS.md` clearly documenting:
-   - Context engineering architecture (`AGENTS.md`, scoped contracts, repo-local skills, `.plans/`, ADRs)
-   - Overseer + Developer workflow (and team PR/MR vs. solo assignment mode)
-   - Quality and verification harness (Vitest, OpenAPI 3.1 + Redocly, Bruno CLI, Storybook, Playwright + axe-core, hardened Docker + CI)
-   - Human-in-the-loop checkpoints, trade-offs, and actual time spent
+3. Finalize `docs/AGENTIC_PROCESS.md` (maintained continuously at every task checkpoint): reconcile the final time log totals, multi-agent review findings, and final verification metrics for the technical interview.
 4. Update `README.md` checkboxes for every completed task, add a concise Solution Overview section linking to `docs/AGENTIC_PROCESS.md`, `.plans/decisions.md`, `api/openapi.yaml`, and `api/bruno/`, and run the full `make check` + `pnpm test:e2e` + `make docker-verify` sweep.
 
 ## 4. Mandatory Verification Gates

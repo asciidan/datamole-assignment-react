@@ -45,7 +45,7 @@ Always read the applicable skill `SKILL.md` before designing, coding, reviewing,
 
 ## 5. Development Execution Protocol (`.plans/` & Git)
 1. **Plan First**: Before writing code, read `.plans/00-roadmap.md`, `.plans/decisions.md`, the active task spec in `.plans/tasks/`, and the target service's `AGENTS.md`.
-2. **Task Lifecycle**: Set task YAML frontmatter `status: in-progress` when starting. Run every verification gate in the task spec headlessly before marking `status: done` and syncing `.plans/00-roadmap.md`.
+2. **Task Lifecycle**: Set task YAML frontmatter `status: in-progress` when starting. Run every verification gate in the task spec headlessly before marking `status: done`, syncing `.plans/00-roadmap.md`, and appending the task's real timestamps, duration, agent actions, and audit outcome to `docs/AGENTIC_PROCESS.md`.
 3. **Overseer / Developer Split**: Follow `.agents/skills/overseer-and-developer-workflow/SKILL.md`. Keep scope tight to the active task; record any approved architectural change as a new append-only `ADR-NNN` in `.plans/decisions.md`.
 4. **Atomic Git Commits**:
    - Commit frequently in small, focused, verifiable increments.
